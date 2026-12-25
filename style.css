@@ -838,51 +838,6 @@ a {
 
 
 /* =========================================
-   10. OUR CREATIONS
-========================================= */
-
-.creations-section {
-    background: linear-gradient(135deg, #f1eaf5, #f9e9ed);
-}
-
-.creation-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.creation-item {
-    text-align: center;
-}
-
-.creation-placeholder {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 280px;
-    background: rgba(255,255,255,.55);
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 8px;
-    font-size: 75px;
-    transition: .4s ease;
-}
-
-.creation-item:hover .creation-placeholder {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(87,68,95,.1);
-}
-
-.creation-item p {
-    margin-top: 15px;
-    color: var(--plum);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-}
-
-
-/* =========================================
    11. PRICING
 ========================================= */
 
@@ -1327,7 +1282,6 @@ a {
     .intro-grid,
     .invitation-grid,
     .greeting-grid,
-    .creation-grid,
     .pricing-grid {
         grid-template-columns: 1fr;
     }
@@ -1338,10 +1292,6 @@ a {
 
     .invitation-image {
         height: 230px;
-    }
-
-    .creation-placeholder {
-        min-height: 230px;
     }
 
     .pricing-card {
@@ -1573,5 +1523,184 @@ a {
 
     .catalog-card-image {
         height: 250px;
+    }
+}
+
+
+/* =========================================
+   LUVVORA UPDATED PRICING & ORDER TERMS
+========================================= */
+
+.pricing-category {
+    max-width: 1200px;
+    margin: 0 auto 85px;
+}
+
+.pricing-category:last-of-type {
+    margin-bottom: 35px;
+}
+
+.pricing-category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 0 auto 35px;
+    text-align: left;
+}
+
+.pricing-category-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8e8ed, #eee6f5);
+    font-size: 34px;
+    box-shadow: 0 8px 25px rgba(87,68,95,.07);
+}
+
+.pricing-category-heading .section-eyebrow {
+    margin-bottom: 7px;
+}
+
+.pricing-category-heading h3 {
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 43px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.pricing-category-heading div > p:last-child {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.pricing-category .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.pricing-category .pricing-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-category .pricing-card ul {
+    flex: 1;
+}
+
+.pricing-category .pricing-card li {
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.pricing-category .pricing-button {
+    align-self: center;
+}
+
+.pricing-note {
+    max-width: 760px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.9;
+    color: #8d7e8e;
+}
+
+/* ORDER TERMS */
+.terms-section {
+    background: linear-gradient(135deg, #fbf2f5, #f3edf7);
+}
+
+.terms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.terms-card {
+    position: relative;
+    padding: 32px 27px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(220,202,216,.75);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(87,68,95,.045);
+}
+
+.terms-number {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+}
+
+.terms-card h3 {
+    margin-bottom: 15px;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.terms-card ol,
+.terms-card ul {
+    padding-left: 19px;
+}
+
+.terms-card li {
+    padding: 5px 0;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.terms-cta {
+    margin: 45px auto 0;
+    text-align: center;
+}
+
+.terms-cta p {
+    margin-bottom: 18px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .pricing-category .pricing-grid,
+    .terms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .pricing-category {
+        margin-bottom: 65px;
+    }
+
+    .pricing-category-heading {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .pricing-category-icon {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        font-size: 27px;
+    }
+
+    .pricing-category .pricing-grid,
+    .terms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .terms-card {
+        padding: 27px 23px;
     }
 }

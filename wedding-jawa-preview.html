@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5ead8">
+
+<title>Janji Suci Kasatriyan | LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown: #493023;
+    --dark: #302019;
+    --brown-light: #76523b;
+    --gold: #bd965b;
+    --gold-light: #e6ce9f;
+    --cream: #f8f0e3;
+    --ivory: #fffaf1;
+    --green: #59664b;
+    --muted: #887566;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--brown);
+    font-family: 'Poppins', sans-serif;
+}
+
+button, a {
+    font: inherit;
+}
+
+/* NAVBAR */
+
+.topbar {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf1ed;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #bd965b44;
+}
+
+.brand {
+    font: 600 25px 'Cormorant Garamond', serif;
+    letter-spacing: 3px;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.back {
+    color: var(--brown-light);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+/* HERO */
+
+.cover {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 115px 20px 50px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 25%, #fffaf1 0%, #f1dfc5 60%, #d8c1a1 100%);
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid #bd965b88;
+    pointer-events: none;
+}
+
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 34px;
+    border: 1px solid #bd965b44;
+    pointer-events: none;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 760px;
+    animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--brown-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.cover h1 {
+    margin: 18px 0;
+    font: 500 clamp(48px, 8vw, 86px)/.95 'Cormorant Garamond', serif;
+    color: var(--brown);
+}
+
+.cover h1 em {
+    color: #9b7043;
+    font-family: 'Allura', cursive;
+    font-weight: 400;
+}
+
+.cover-subtitle {
+    max-width: 500px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.cover-ornament {
+    margin: 15px 0;
+    color: var(--gold);
+    font-size: 26px;
+    letter-spacing: 9px;
+}
+
+/* GUNUNGAN */
+
+.gunungan {
+    position: absolute;
+    width: 95px;
+    height: 140px;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: .13;
+    z-index: 1;
+}
+
+/* JAVANESE COUPLE */
+
+.couple-stage {
+    position: relative;
+    z-index: 3;
+    width: min(470px, 94vw);
+    margin: 25px auto 0;
+}
+
+.couple-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.couple-shadow {
+    fill: #493023;
+    opacity: .12;
+}
+
+.couple-left {
+    transform-origin: 190px 340px;
+    animation: brideSway 4s ease-in-out infinite;
+}
+
+.couple-right {
+    transform-origin: 300px 340px;
+    animation: groomSway 4.5s ease-in-out infinite;
+}
+
+.couple-head {
+    transform-origin: center;
+    animation: headMove 4s ease-in-out infinite;
+}
+
+.jasmine {
+    animation: flowerMove 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes brideSway {
+    0%, 100% { transform: rotate(-1deg) translateY(0); }
+    50% { transform: rotate(1deg) translateY(-4px); }
+}
+
+@keyframes groomSway {
+    0%, 100% { transform: rotate(1deg) translateY(0); }
+    50% { transform: rotate(-1deg) translateY(-4px); }
+}
+
+@keyframes headMove {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes flowerMove {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(6deg); }
+}
+
+/* BUTTON */
+
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 27px;
+    margin-top: 25px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    background: var(--brown);
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.action:hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #49302325;
+}
+
+/* FLOATING FLOWERS */
+
+.floating-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.float-flower {
+    position: absolute;
+    bottom: -30px;
+    color: #ad8155;
+    opacity: 0;
+    animation: floatFlower linear infinite;
+}
+
+@keyframes floatFlower {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .6; }
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* SECTION */
+
+.section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 100px clamp(20px, 6vw, 75px);
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.section h2 {
+    font: 500 clamp(36px, 5vw, 58px)/1.05 'Cormorant Garamond', serif;
+    text-align: center;
+    color: var(--brown);
+    margin: 0 0 15px;
+}
+
+.lead {
+    max-width: 620px;
+    margin: 0 auto 40px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* INVITATION */
+
+.invitation-section {
+    background: var(--ivory);
+}
+
+.paper {
+    position: relative;
+    padding: clamp(30px, 6vw, 65px);
+    background:
+        linear-gradient(#fffdf8eF, #fffdf8eF),
+        repeating-linear-gradient(45deg, #bd965b22 0 2px, transparent 2px 8px);
+    border: 1px solid var(--gold);
+    outline: 1px solid #bd965b66;
+    outline-offset: 7px;
+    box-shadow: 0 20px 60px #49302312;
+}
+
+.paper::before,
+.paper::after {
+    content: "❀";
+    position: absolute;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.paper::before {
+    top: 15px;
+    left: 18px;
+}
+
+.paper::after {
+    bottom: 15px;
+    right: 18px;
+}
+
+.paper-inner {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+}
+
+.paper-inner p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.couple-names {
+    font: 500 clamp(42px, 7vw, 70px)/1.1 'Cormorant Garamond', serif;
+    color: var(--brown);
+    margin: 22px 0;
+}
+
+.couple-names span {
+    font-family: 'Allura', cursive;
+    color: var(--gold);
+}
+
+/* DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.detail {
+    padding: 22px 12px;
+    background: #f4eadb;
+    border-top: 2px solid var(--gold);
+    text-align: center;
+}
+
+.detail small {
+    color: var(--brown-light);
+    font-size: 9px;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.detail strong {
+    display: block;
+    margin-top: 10px;
+    font: 500 22px 'Cormorant Garamond', serif;
+    color: var(--brown);
+}
+
+/* JAVANESE ORNAMENT */
+
+.javanese-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    margin: 25px auto;
+}
+
+.javanese-divider::before,
+.javanese-divider::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* STORY */
+
+.story-section {
+    background: #f1e6d6;
+    position: relative;
+    overflow: hidden;
+}
+
+.story-section::before {
+    content: "❀";
+    position: absolute;
+    left: 3%;
+    top: 10%;
+    color: #bd965b25;
+    font-size: 160px;
+}
+
+.timeline {
+    max-width: 720px;
+    margin: 50px auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 14px;
+    width: 1px;
+    background: var(--gold);
+}
+
+.moment {
+    position: relative;
+    padding: 0 0 38px 50px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: .9s ease;
+}
+
+.moment.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.moment::before {
+    content: "✦";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    color: var(--gold);
+    background: #f1e6d6;
+    font-size: 20px;
+}
+
+.moment h3 {
+    font: 500 29px 'Cormorant Garamond', serif;
+    margin: 0 0 8px;
+    color: var(--brown);
+}
+
+.moment p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin: 0;
+}
+
+/* BATIK CARDS */
+
+.batik-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.batik-card {
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff7e9;
+    background-color: var(--brown);
+    background-image:
+        radial-gradient(circle at 50% 50%, transparent 12px, #d5b47733 13px, transparent 15px),
+        repeating-linear-gradient(45deg, transparent 0 12px, #d5b47720 13px 15px);
+    border: 5px solid #fffaf1;
+    box-shadow: 0 10px 30px #49302318;
+    transition: .4s;
+}
+
+.batik-card:hover {
+    transform: translateY(-8px);
+}
+
+.batik-card:nth-child(2) {
+    background-color: #626c4d;
+}
+
+.batik-card:nth-child(3) {
+    background-color: #8b6549;
+}
+
+.batik-card .symbol {
+    font-size: 40px;
+    color: var(--gold-light);
+    margin-bottom: 15px;
+}
+
+.batik-card h3 {
+    font: 500 26px 'Cormorant Garamond', serif;
+    margin: 0;
+}
+
+/* JOGLO SECTION */
+
+.joglo-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: #39271e;
+    color: #f8eddb;
+}
+
+.joglo-section h2 {
+    font: 500 clamp(35px, 5vw, 55px) 'Cormorant Garamond', serif;
+    margin: 0 0 15px;
+}
+
+.joglo-section p {
+    max-width: 550px;
+    margin: auto;
+    color: #d8c4a8;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.joglo-icon {
+    font-size: 42px;
+    color: var(--gold-light);
+    margin-bottom: 15px;
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+    padding: 95px 20px;
+    background:
+        radial-gradient(circle at 50% 0%, #fff7e6, #ead8bc);
+}
+
+.closing h2 {
+    font: 500 clamp(38px, 6vw, 62px) 'Cormorant Garamond', serif;
+    margin: 0 0 15px;
+}
+
+.closing p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.reveal-btn {
+    margin-top: 22px;
+    padding: 12px 25px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    color: var(--brown);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reveal-btn:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.note {
+    max-width: 600px;
+    margin: 25px auto 0;
+    padding: 28px;
+    background: var(--ivory);
+    border: 1px solid #bd965b66;
+    color: var(--brown-light);
+    font: italic 22px/1.8 'Cormorant Garamond', serif;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--dark);
+    color: #d8c4a8;
+    text-align: center;
+    padding: 25px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 680px) {
+    .topbar {
+        padding: 12px 17px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .back {
+        font-size: 9px;
+    }
+
+    .cover {
+        min-height: 100svh;
+        padding-top: 110px;
+    }
+
+    .cover::before {
+        inset: 12px;
+    }
+
+    .cover::after {
+        inset: 19px;
+    }
+
+    .couple-stage {
+        width: min(400px, 100%);
+        margin-top: 25px;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .batik-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .batik-card {
+        min-height: 170px;
+    }
+
+    .section {
+        padding: 70px 22px;
+    }
+
+    .paper {
+        padding: 38px 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">LUVVORA ✦</a>
+    <a class="back" href="catalog.html?category=wedding">
+        ← Kembali ke katalog
+    </a>
+</header>
+
+<!-- HERO -->
+
+<section class="cover">
+
+    <div class="floating-layer"></div>
+
+    <!-- GUNUNGAN WAYANG -->
+    <svg class="gunungan" viewBox="0 0 100 150" aria-hidden="true">
+        <path d="M50 3 Q58 25 86 48 Q94 70 82 100 L50 145 L18 100 Q6 70 14 48 Q42 25 50 3Z"
+              fill="#9b7043"/>
+        <path d="M50 17 Q60 43 76 53 Q82 75 70 95 L50 128 L30 95 Q18 75 24 53 Q40 43 50 17Z"
+              fill="none" stroke="#f3dfb9" stroke-width="1.5"/>
+        <path d="M50 35 L50 112 M28 67 Q50 50 72 67 M30 86 Q50 72 70 86"
+              fill="none" stroke="#f3dfb9" stroke-width="1.5"/>
+        <circle cx="50" cy="65" r="7" fill="#f3dfb9"/>
+    </svg>
+
+    <div class="cover-content">
+
+        <p class="eyebrow">
+            A Classic Javanese Celebration
+        </p>
+
+        <div class="cover-ornament">
+            ❀ ❧ ✦ ❧ ❀
+        </div>
+
+        <h1>
+            Janji Suci<br>
+            <em>Kasatriyan</em>
+        </h1>
+
+        <p class="cover-subtitle">
+            Dalam balutan tradisi dan keanggunan budaya Jawa,
+            dua hati dipertemukan untuk memulai perjalanan
+            hidup yang baru.
+        </p>
+
+    </div>
+
+    <!-- ILUSTRASI PENGANTIN JAWA -->
+    <div class="couple-stage">
+
+        <svg viewBox="0 0 470 365"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Ilustrasi sepasang pengantin dengan pakaian adat Jawa">
+
+            <defs>
+                <linearGradient id="brideDress" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f4e5bd"/>
+                    <stop offset="100%" stop-color="#b88d52"/>
+                </linearGradient>
+
+                <linearGradient id="groomCloth" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#76503b"/>
+                    <stop offset="100%" stop-color="#38251d"/>
+                </linearGradient>
+
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dcae89"/>
+                    <stop offset="100%" stop-color="#b77c5c"/>
+                </linearGradient>
+            </defs>
+
+            <!-- BAYANGAN -->
+            <ellipse class="couple-shadow" cx="235" cy="345" rx="155" ry="13"/>
+
+            <!-- PENGANTIN WANITA -->
+            <g class="couple-left">
+
+                <!-- KAKI -->
+                <path d="M150 298 L146 338 Q160 346 177 339 L181 294Z"
+                      fill="#76503b"/>
+                <path d="M190 298 L190 338 Q204 345 217 338 L214 294Z"
+                      fill="#76503b"/>
+
+                <!-- KAIN JARIK -->
+                <path d="M135 213 Q170 195 215 213 L222 300
+                         Q175 325 125 300Z"
+                      fill="url(#brideDress)"/>
+
+                <!-- MOTIF KAIN -->
+                <g fill="none" stroke="#8a623d" stroke-width="2">
+                    <path d="M145 225 L205 290 M160 215 L215 270 M135 250 L180 300"/>
+                    <path d="M175 220 L140 285 M200 235 L165 310"/>
+                </g>
+
+                <!-- KEBAYA -->
+                <path d="M150 135 Q175 120 203 138
+                         L218 220 Q175 237 135 218Z"
+                      fill="#f0dfbd"
+                      stroke="#b88d52"
+                      stroke-width="2"/>
+
+                <!-- DETAIL KEBAYA -->
+                <path d="M175 137 L177 220 M160 160 L145 190 M193 160 L207 190"
+                      stroke="#b88d52"
+                      stroke-width="2"
+                      fill="none"/>
+
+                <g fill="#c29b5c">
+                    <circle cx="179" cy="165" r="2.5"/>
+                    <circle cx="179" cy="181" r="2.5"/>
+                    <circle cx="179" cy="197" r="2.5"/>
+                </g>
+
+                <!-- LEHER -->
+                <rect x="164" y="115" width="27" height="28"
+                      rx="10" fill="url(#skin)"/>
+
+                <!-- WAJAH -->
+                <g class="couple-head">
+                    <ellipse cx="178" cy="91" rx="32" ry="39"
+                             fill="url(#skin)"/>
+
+                    <!-- RAMBUT -->
+                    <path d="M146 91 Q142 42 177 42
+                             Q211 41 210 87
+                             L202 72 Q190 57 179 63
+                             Q160 56 151 81Z"
+                          fill="#302019"/>
+
+                    <!-- SANGGUL -->
+                    <circle cx="178" cy="43" r="16" fill="#302019"/>
+
+                    <!-- HIASAN SUNTING -->
+                    <path d="M148 72 Q120 48 127 24
+                             M148 72 Q110 62 116 40
+                             M151 69 Q130 33 141 13
+                             M204 72 Q234 48 226 24
+                             M205 70 Q245 61 238 40"
+                          fill="none"
+                          stroke="#d2ad69"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <g fill="#d8b875">
+                        <circle cx="127" cy="24" r="4"/>
+                        <circle cx="116" cy="40" r="4"/>
+                        <circle cx="141" cy="13" r="4"/>
+                        <circle cx="226" cy="24" r="4"/>
+                        <circle cx="238" cy="40" r="4"/>
+                        <circle cx="178" cy="34" r="5"/>
+                    </g>
+
+                    <!-- WAJAH -->
+                    <ellipse cx="167" cy="91" rx="2.5" ry="2" fill="#39251d"/>
+                    <ellipse cx="189" cy="91" rx="2.5" ry="2" fill="#39251d"/>
+                    <path d="M170 109 Q178 115 186 109"
+                          fill="none" stroke="#874f45" stroke-width="2"
+                          stroke-linecap="round"/>
+                </g>
+
+                <!-- TANGAN -->
+                <path d="M142 153 Q117 175 144 201"
+                      fill="none" stroke="url(#skin)" stroke-width="13"
+                      stroke-linecap="round"/>
+
+                <path d="M211 155 Q236 176 219 202"
+                      fill="none" stroke="url(#skin)" stroke-width="13"
+                      stroke-linecap="round"/>
+
+                <!-- BUNGA MELATI -->
+                <g class="jasmine" fill="#fff9e9">
+                    <circle cx="178" cy="48" r="5"/>
+                    <circle cx="171" cy="43" r="4"/>
+                    <circle cx="185" cy="43" r="4"/>
+                    <circle cx="178" cy="37" r="4"/>
+                </g>
+
+            </g>
+
+            <!-- PENGANTIN PRIA -->
+            <g class="couple-right">
+
+                <!-- KAKI -->
+                <path d="M278 295 L275 338 Q290 346 306 339 L309 293Z"
+                      fill="#38251d"/>
+                <path d="M315 295 L317 338 Q332 346 347 339 L342 293Z"
+                      fill="#38251d"/>
+
+                <!-- KAIN JARIK -->
+                <path d="M265 210 Q310 198 352 215
+                         L356 300 Q310 319 260 300Z"
+                      fill="#8d694a"/>
+
+                <path d="M275 220 L340 295 M295 210 L350 275
+                         M350 225 L290 300"
+                      stroke="#d6b77c" stroke-width="2" fill="none"/>
+
+                <!-- BESKAP -->
+                <path d="M270 130 Q310 112 345 132
+                         L355 220 Q310 237 260 220Z"
+                      fill="url(#groomCloth)"
+                      stroke="#bd965b"
+                      stroke-width="2"/>
+
+                <!-- KERAH -->
+                <path d="M282 130 L310 160 L338 130"
+                      fill="none" stroke="#e2c58b" stroke-width="3"/>
+
+                <!-- KANCING -->
+                <g fill="#e6ce9f">
+                    <circle cx="310" cy="170" r="3"/>
+                    <circle cx="310" cy="187" r="3"/>
+                    <circle cx="310" cy="204" r="3"/>
+                </g>
+
+                <!-- LEHER -->
+                <rect x="296" y="112" width="27" height="27"
+                      rx="9" fill="url(#skin)"/>
+
+                <!-- WAJAH -->
+                <g class="couple-head">
+                    <ellipse cx="309" cy="88" rx="31" ry="37"
+                             fill="url(#skin)"/>
+
+                    <!-- BLANGKON -->
+                    <path d="M277 76 Q274 43 309 43
+                             Q342 43 341 76
+                             L331 67 L309 58 L287 68Z"
+                          fill="#493023"/>
+
+                    <path d="M278 74 Q309 83 340 74"
+                          fill="none" stroke="#d3ad70" stroke-width="3"/>
+
+                    <!-- DETAIL BLANGKON -->
+                    <path d="M300 46 Q309 33 319 46"
+                          fill="none" stroke="#d3ad70" stroke-width="4"/>
+
+                    <!-- WAJAH -->
+                    <ellipse cx="299" cy="89" rx="2.5" ry="2" fill="#39251d"/>
+                    <ellipse cx="320" cy="89" rx="2.5" ry="2" fill="#39251d"/>
+                    <path d="M301 107 Q310 113 319 107"
+                          fill="none" stroke="#874f45" stroke-width="2"
+                          stroke-linecap="round"/>
+                </g>
+
+                <!-- TANGAN -->
+                <path d="M268 152 Q246 178 267 202"
+                      fill="none" stroke="url(#skin)" stroke-width="13"
+                      stroke-linecap="round"/>
+
+                <path d="M350 152 Q372 177 353 201"
+                      fill="none" stroke="url(#skin)" stroke-width="13"
+                      stroke-linecap="round"/>
+
+                <!-- KERIS -->
+                <path d="M341 200 Q360 215 347 242"
+                      fill="none" stroke="#d5b477" stroke-width="5"/>
+
+                <path d="M345 238 L353 255 L347 275"
+                      fill="none" stroke="#e4d2ae" stroke-width="3"/>
+
+            </g>
+
+            <!-- MELATI DI ANTARA PASANGAN -->
+            <g fill="#fffaf0">
+                <circle cx="235" cy="160" r="6"/>
+                <circle cx="227" cy="154" r="5"/>
+                <circle cx="243" cy="154" r="5"/>
+                <circle cx="235" cy="148" r="5"/>
+                <circle cx="235" cy="160" r="2" fill="#d5b477"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+    <div class="cover-content">
+        <p class="cover-subtitle">
+            Sekar & Aditya
+            <br>
+            Sabtu, 10 Juli 2027
+        </p>
+
+        <button class="action"
+            onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">
+            Buka Undangan ✧
+        </button>
+    </div>
+
+</section>
+
+<main>
+
+<!-- UNDANGAN -->
+
+<section class="section invitation-section" id="invitation">
+
+    <p class="section-label">Undangan Pernikahan</p>
+
+    <h2>
+        Tresna kang Nyawiji
+    </h2>
+
+    <p class="lead">
+        Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa,
+        kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+    </p>
+
+    <div class="paper">
+
+        <div class="paper-inner">
+
+            <p>
+                Dengan penuh rasa syukur dan kebahagiaan,
+                kami mengundang Bapak/Ibu/Saudara/i untuk hadir
+                dalam pernikahan kami.
+            </p>
+
+            <div class="javanese-divider">❀</div>
+
+            <div class="couple-names">
+                Sekar <span>&</span> Aditya
+            </div>
+
+            <p>
+                Dua hati, dua keluarga, dan satu perjalanan
+                yang akan kami jalani bersama.
+            </p>
+
+            <div class="details">
+
+                <div class="detail">
+                    <small>MEMPELAI</small>
+                    <strong>Sekar & Aditya</strong>
+                </div>
+
+                <div class="detail">
+                    <small>HARI / TANGGAL</small>
+                    <strong>Sabtu<br>10 Juli 2027</strong>
+                </div>
+
+                <div class="detail">
+                    <small>TEMPAT</small>
+                    <strong>Pendopo Mataram<br>Yogyakarta</strong>
+                </div>
+
+            </div>
+
+            <a class="action"
+               href="https://wa.me/6289530158287?text=Halo%20LUVVORA%2C%20saya%20ingin%20memesan%20desain%20undangan%20adat%20Jawa%20seperti%20preview%20ini."
+               target="_blank"
+               rel="noopener">
+                Pesan Desain Serupa
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CERITA CINTA -->
+
+<section class="section story-section">
+
+    <p class="section-label">Kisah Perjalanan</p>
+
+    <h2>
+        Our Love Story
+    </h2>
+
+    <p class="lead">
+        Saben crita nduweni wiwitan.
+        Setiap kisah memiliki awal, dan inilah perjalanan kami.
+    </p>
+
+    <div class="timeline">
+
+        <article class="moment">
+            <h3>Awal Pertemuan</h3>
+            <p>
+                Berawal dari pertemuan sederhana,
+                dua hati mulai saling mengenal dan menemukan
+                kenyamanan dalam kebersamaan.
+            </p>
+        </article>
+
+        <article class="moment">
+            <h3>Janji dan Kesetiaan</h3>
+            <p>
+                Kami belajar memahami, saling menjaga,
+                dan melewati berbagai cerita bersama.
+            </p>
+        </article>
+
+        <article class="moment">
+            <h3>Menuju Pelaminan</h3>
+            <p>
+                Dengan restu orang tua dan keluarga,
+                kami memantapkan hati untuk membangun
+                kehidupan bersama.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="batik-gallery">
+
+        <div class="batik-card">
+            <div class="symbol">❀</div>
+            <h3>Motif Batik</h3>
+        </div>
+
+        <div class="batik-card">
+            <div class="symbol">✿</div>
+            <h3>Bunga Melati</h3>
+        </div>
+
+        <div class="batik-card">
+            <div class="symbol">❧</div>
+            <h3>Janur Kuning</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NUANSA JOGLO -->
+
+<section class="joglo-section">
+
+    <div class="joglo-icon">⌂</div>
+
+    <h2>
+        Ing Saben Donga,<br>
+        Ana Katresnan
+    </h2>
+
+    <p>
+        Dalam setiap doa terdapat harapan.
+        Dalam setiap langkah terdapat cinta.
+        Semoga perjalanan baru kami senantiasa
+        dilimpahi keberkahan dan kebahagiaan.
+    </p>
+
+</section>
+
+<!-- PENUTUP -->
+
+<section class="closing">
+
+    <p class="section-label">
+        With Love & Gratitude
+    </p>
+
+    <h2>
+        Matur Nuwun
+    </h2>
+
+    <p>
+        Terima kasih atas doa dan restu yang diberikan.
+        Kehadiran Anda merupakan kebahagiaan bagi kami.
+    </p>
+
+    <button class="reveal-btn" onclick="revealMessage()">
+        Buka Pesan Spesial ♡
+    </button>
+
+    <div id="secretMessage" class="note hidden">
+        Mugi tansah pinaringan kabagyan.
+        Semoga setiap langkah kehidupan kami
+        selalu dipenuhi cinta, kesetiaan,
+        dan keberkahan. ♡
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> LUVVORA · A Little World of Magic
+</footer>
+
+<script>
+
+// TAHUN FOOTER
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+
+// BUNGA MELAYANG
+
+const floatingLayer = document.querySelector('.floating-layer');
+
+if (floatingLayer) {
+
+    const flowers = ['❀', '✿', '✽', '❁', '✧'];
+
+    for (let i = 0; i < 22; i++) {
+
+        const flower = document.createElement('span');
+
+        flower.className = 'float-flower';
+
+        flower.textContent = flowers[i % flowers.length];
+
+        flower.style.left = Math.random() * 100 + '%';
+
+        flower.style.animationDelay =
+            Math.random() * 10 + 's';
+
+        flower.style.animationDuration =
+            (8 + Math.random() * 9) + 's';
+
+        flower.style.fontSize =
+            (13 + Math.random() * 16) + 'px';
+
+        floatingLayer.appendChild(flower);
+    }
+}
+
+
+// SCROLL REVEAL CERITA
+
+const moments = document.querySelectorAll('.moment');
+
+if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.2
+    });
+
+    moments.forEach(moment => {
+        observer.observe(moment);
+    });
+
+} else {
+
+    moments.forEach(moment => {
+        moment.classList.add('visible');
+    });
+
+}
+
+
+// PESAN RAHASIA
+
+function revealMessage() {
+
+    const message = document.getElementById('secretMessage');
+
+    message.classList.toggle('hidden');
+
+    if (!message.classList.contains('hidden')) {
+
+        message.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

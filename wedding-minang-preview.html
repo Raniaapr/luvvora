@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b1728">
+<title>Pernikahan Adat Minang | LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #501a2b;
+    --wine2: #70283b;
+    --gold: #d5b477;
+    --cream: #fff9f1;
+    --ink: #38252b;
+    --muted: #806d70;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 82px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Poppins', sans-serif;
+}
+
+a, button {
+    font: inherit;
+}
+
+/* NAVBAR */
+
+.topbar {
+    position: fixed;
+    z-index: 20;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px clamp(18px, 6vw, 84px);
+    background: #fff9f1ef;
+    border-bottom: 1px solid #d5b47755;
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    font: 600 25px 'Cormorant Garamond', serif;
+    letter-spacing: 3px;
+    color: var(--wine);
+    text-decoration: none;
+}
+
+.back {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--wine2);
+}
+
+/* HERO */
+
+.cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 120px 22px 75px;
+    text-align: center;
+    color: #fff8ed;
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #8d4552 0,
+            #64283a 42%,
+            #351521 100%
+        );
+}
+
+.cover::before,
+.cover::after {
+    content: "";
+    position: absolute;
+    width: min(78vw, 700px);
+    aspect-ratio: 1;
+    border: 1px solid #d5b47766;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.cover::after {
+    width: min(66vw, 590px);
+    border-style: dashed;
+    opacity: .5;
+}
+
+.cover-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    animation: rise .9s ease both;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.ornament {
+    margin: 24px 0;
+    color: var(--gold);
+    font-size: 30px;
+    letter-spacing: 12px;
+}
+
+.cover h1 {
+    font: 400 clamp(48px, 9vw, 100px)/.95 'Cormorant Garamond', serif;
+    margin: 14px 0 20px;
+}
+
+.cover h1 em {
+    font-family: 'Allura', cursive;
+    color: #e8c995;
+    font-size: 1.15em;
+    font-weight: 400;
+}
+
+.subtitle {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: #f4e7df;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* BUTTON */
+
+.action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    padding: 13px 27px;
+    background: var(--gold);
+    color: #3e1b27;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.action:hover {
+    transform: translateY(-3px);
+    background: #e5c991;
+    box-shadow: 0 12px 30px #16081055;
+}
+
+/* FLOATING DECORATION */
+
+.floating {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.float-item {
+    position: absolute;
+    bottom: -35px;
+    color: #e8c995;
+    opacity: 0;
+    animation: floatUp linear infinite;
+}
+
+/* GENERAL SECTION */
+
+.section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 100px clamp(20px, 6vw, 80px);
+}
+
+.section-kicker {
+    text-align: center;
+    color: #a77b55;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+}
+
+.section h2 {
+    font: 500 clamp(36px, 5vw, 58px)/1.05 'Cormorant Garamond', serif;
+    text-align: center;
+    color: var(--wine);
+    margin: 0 0 14px;
+}
+
+.lead {
+    max-width: 600px;
+    margin: 0 auto 42px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* INVITATION CARD */
+
+.paper {
+    position: relative;
+    padding: clamp(28px, 5vw, 58px);
+    background: #fffdf9;
+    border: 1px solid #d9c39a;
+    border-radius: 4px;
+    outline: 1px solid #d9c39a;
+    outline-offset: 7px;
+    box-shadow: 0 22px 65px #4c1a2a12;
+}
+
+.paper::before,
+.paper::after {
+    content: "✦";
+    position: absolute;
+    color: #b68c52;
+    font-size: 22px;
+}
+
+.paper::before {
+    top: 14px;
+    left: 18px;
+}
+
+.paper::after {
+    right: 18px;
+    bottom: 14px;
+}
+
+.invitation-copy {
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+.invitation-copy p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.invitation-copy .names {
+    font: 500 clamp(38px, 6vw, 64px)/1.1 'Cormorant Garamond', serif;
+    color: var(--wine);
+    margin: 18px 0;
+}
+
+.amp {
+    font-family: 'Allura', cursive;
+    color: #b68c52;
+    font-size: 1.15em;
+}
+
+/* EVENT DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 34px 0 25px;
+}
+
+.detail {
+    padding: 20px 12px;
+    background: #f7eee8;
+    border-top: 2px solid var(--gold);
+    text-align: center;
+}
+
+.detail small {
+    display: block;
+    color: #9b795e;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.detail strong {
+    display: block;
+    margin-top: 9px;
+    color: var(--wine);
+    font: 500 21px 'Cormorant Garamond', serif;
+}
+
+/* LOVE STORY */
+
+.story-section {
+    background: linear-gradient(180deg, #f7eee8, #fff9f1);
+}
+
+.timeline {
+    max-width: 700px;
+    margin: 44px auto 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 10px;
+    width: 1px;
+    background: var(--gold);
+}
+
+.moment {
+    position: relative;
+    padding: 0 0 32px 42px;
+    opacity: 0;
+    transform: translateX(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.moment.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.moment::before {
+    content: "✦";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: #a77b42;
+    background: #f7eee8;
+}
+
+.moment h3 {
+    font: 500 27px 'Cormorant Garamond', serif;
+    color: var(--wine);
+    margin: 0 0 5px;
+}
+
+.moment p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 45px;
+}
+
+.gallery-card {
+    min-height: 235px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    padding: 20px;
+    border: 5px solid #fff;
+    border-bottom-width: 12px;
+    box-shadow: 0 12px 30px #4c1a2a12;
+    text-align: center;
+    color: #fff;
+    font: 500 25px 'Cormorant Garamond', serif;
+}
+
+.gallery-card:nth-child(1) {
+    background: linear-gradient(145deg, #a76c65, #4f1c2d);
+}
+
+.gallery-card:nth-child(2) {
+    background: linear-gradient(145deg, #d7b88b, #876247);
+}
+
+.gallery-card:nth-child(3) {
+    background: linear-gradient(145deg, #8b9a72, #3d5949);
+}
+
+/* CLOSING */
+
+.closing {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #4b1728, #78384a);
+    color: #fff8ed;
+}
+
+.closing h2 {
+    font: 400 clamp(38px, 6vw, 62px) 'Cormorant Garamond', serif;
+    margin: 0 0 12px;
+}
+
+.closing p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #ead9d4;
+}
+
+.reveal-btn {
+    margin-top: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    background: transparent;
+    color: #f5dfb5;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reveal-btn:hover {
+    background: var(--gold);
+    color: var(--wine);
+}
+
+.note {
+    max-width: 600px;
+    margin: 24px auto 0;
+    padding: 25px;
+    border: 1px solid #d5b47788;
+    background: #fff9f1;
+    color: var(--wine);
+    font: italic 21px 'Cormorant Garamond', serif;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 24px;
+    background: #32121e;
+    color: #d9c4bc;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .65;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 680px) {
+    .topbar {
+        padding: 12px 16px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .back {
+        font-size: 9px;
+    }
+
+    .cover {
+        min-height: 92svh;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-card {
+        min-height: 190px;
+    }
+
+    .section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .paper {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* RUMAH GADANG MINANGKABAU */
+
+.minang-house {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(650px, 95%);
+    z-index: 1;
+    opacity: .9;
+    pointer-events: none;
+}
+
+.minang-house svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.house-roof {
+    fill: #d6ad70;
+    stroke: #f0d6a6;
+    stroke-width: 2;
+}
+
+.house-body {
+    fill: #6b2639;
+    stroke: #e2bd83;
+    stroke-width: 2;
+}
+
+.house-window {
+    fill: #3b1725;
+    stroke: #e2bd83;
+    stroke-width: 2;
+}
+
+.house-detail {
+    fill: none;
+    stroke: #f3d9a7;
+    stroke-width: 2;
+}
+
+.floral-decoration {
+    position: absolute;
+    z-index: 2;
+    color: #edc5c9;
+    pointer-events: none;
+    text-shadow: 0 3px 15px #f7d4b555;
+    animation: flowerFloat 5s ease-in-out infinite;
+}
+
+.flower-left {
+    left: 7%;
+    bottom: 18%;
+    font-size: 48px;
+}
+
+.flower-right {
+    right: 7%;
+    bottom: 24%;
+    font-size: 55px;
+    animation-delay: 1s;
+}
+
+.flower-top-left {
+    top: 22%;
+    left: 12%;
+    font-size: 28px;
+}
+
+.flower-top-right {
+    top: 30%;
+    right: 12%;
+    font-size: 32px;
+    animation-delay: 2s;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+/* ORNAMEN BUNGA PADA KARTU UNDANGAN */
+
+.paper::before {
+    content: "❀";
+    font-size: 35px;
+    color: #b98a62;
+    top: 12px;
+    left: 15px;
+}
+
+.paper::after {
+    content: "❀";
+    font-size: 35px;
+    color: #b98a62;
+    right: 15px;
+    bottom: 12px;
+}
+
+@media (max-width: 680px) {
+    .minang-house {
+        width: 110%;
+        bottom: 0;
+    }
+
+    .flower-left {
+        left: 3%;
+        bottom: 16%;
+        font-size: 30px;
+    }
+
+    .flower-right {
+        right: 3%;
+        bottom: 20%;
+        font-size: 35px;
+    }
+
+    .flower-top-left,
+    .flower-top-right {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">LUVVORA ✦</a>
+    <a class="back" href="catalog.html?category=wedding">
+        ← Kembali ke katalog
+    </a>
+</header>
+
+<!-- HERO -->
+
+<section class="cover">
+    <div class="floating" aria-hidden="true"></div>
+    <!-- ILUSTRASI RUMAH GADANG -->
+
+<div class="minang-house">
+    <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Atap utama Rumah Gadang -->
+        <path class="house-roof"
+            d="M75 155
+               Q110 135 145 80
+               Q180 130 220 105
+               Q265 75 300 20
+               Q335 85 370 105
+               Q410 130 450 80
+               Q485 135 520 155
+               L350 185 Z"/>
+
+        <!-- Atap samping -->
+        <path class="house-roof"
+            d="M75 155 Q45 120 25 75
+               Q70 115 100 125 Z"/>
+
+        <path class="house-roof"
+            d="M520 155 Q550 120 575 75
+               Q540 115 495 125 Z"/>
+
+        <!-- Badan rumah -->
+        <path class="house-body"
+            d="M110 155 L590 155 L570 275
+               L130 275 Z"/>
+
+        <!-- Lantai -->
+        <path class="house-detail"
+            d="M105 275 H595"/>
+
+        <!-- Pintu -->
+        <rect x="320" y="190" width="60" height="85"
+            rx="3" class="house-window"/>
+
+        <!-- Jendela -->
+        <rect x="155" y="185" width="65" height="45"
+            class="house-window"/>
+
+        <rect x="245" y="185" width="55" height="45"
+            class="house-window"/>
+
+        <rect x="400" y="185" width="55" height="45"
+            class="house-window"/>
+
+        <rect x="480" y="185" width="65" height="45"
+            class="house-window"/>
+
+        <!-- Garis ornamen rumah -->
+        <path class="house-detail"
+            d="M130 245 H570 M130 255 H570"/>
+
+        <path class="house-detail"
+            d="M145 155 L145 275
+               M555 155 L555 275"/>
+
+        <!-- Motif atap -->
+        <path class="house-detail"
+            d="M145 140 Q175 120 205 140
+               M300 90 Q350 125 400 90
+               M445 140 Q475 120 505 140"/>
+
+        <!-- Tiang -->
+        <path class="house-detail"
+            d="M155 275 V305
+               M245 275 V305
+               M350 275 V305
+               M455 275 V305
+               M545 275 V305"/>
+
+    </svg>
+</div>
+
+<!-- HIASAN BUNGA -->
+
+<div class="floral-decoration flower-left">❀</div>
+<div class="floral-decoration flower-right">✿</div>
+<div class="floral-decoration flower-top-left">✽</div>
+<div class="floral-decoration flower-top-right">❀</div>
+
+    <div class="cover-inner">
+        <p class="eyebrow">The Beauty of Minang Heritage</p>
+
+        <div class="ornament" aria-hidden="true">
+            ❀ ♛ ❀
+        </div>
+
+        <h1>
+            A Royal <em>Minang</em><br>
+            Wedding
+        </h1>
+
+        <p class="subtitle">
+            Dengan adat dan doa keluarga, kami mengundang Anda
+            untuk merayakan hari bahagia kami.
+        </p>
+
+        <button class="action"
+            onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">
+            Buka Undangan ✧
+        </button>
+    </div>
+</section>
+
+<main>
+
+<!-- INVITATION -->
+
+<section class="section" id="invitation">
+
+    <p class="section-kicker">
+        Undangan Pernikah1an
+    </p>
+
+    <h2>
+        Dua keluarga, satu ikatan,<br>
+        dan doa yang menyatukan.
+    </h2>
+
+    <p class="lead">
+        Dengan memohon rahmat dan ridho Allah SWT,
+        kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+    </p>
+
+    <div class="paper">
+
+        <div class="invitation-copy">
+
+            <p>
+                Dengan penuh rasa syukur dan kebahagiaan, kami
+            </p>
+
+            <div class="names">
+                Alya <span class="amp">&</span> Rangga
+            </div>
+
+            <p>
+                mengundang Bapak/Ibu/Saudara/i untuk hadir
+                dan memberikan doa restu pada hari istimewa kami.
+            </p>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail">
+                <small>Hari & Tanggal</small>
+                <strong>
+                    Minggu<br>
+                    20 Juni 2027
+                </strong>
+            </div>
+
+            <div class="detail">
+                <small>Waktu</small>
+                <strong>
+                    10.00 WIB<br>
+                    – selesai
+                </strong>
+            </div>
+
+            <div class="detail">
+                <small>Tempat</small>
+                <strong>
+                    Rumah Gadang<br>
+                    Padang
+                </strong>
+            </div>
+
+        </div>
+
+        <div style="text-align:center">
+
+            <a class="action"
+               href="https://wa.me/6289530158287?text=Halo%20LUVVORA%2C%20saya%20ingin%20memesan%20desain%20undangan%20adat%20Minang%20seperti%20preview%20ini."
+               target="_blank"
+               rel="noopener">
+                Pesan Desain Serupa
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- LOVE STORY -->
+
+<section class="section story-section">
+
+    <p class="section-kicker">
+        A Journey of Love
+    </p>
+
+    <h2>Our Story</h2>
+
+    <p class="lead">
+        Setiap perjalanan memiliki cerita.
+        Inilah awal dari kisah yang akan kami tulis bersama.
+    </p>
+
+    <div class="timeline">
+
+        <article class="moment">
+            <h3>Pertemuan</h3>
+            <p>
+                Dari dua perjalanan yang berbeda,
+                kami dipertemukan dalam satu cerita
+                yang sederhana namun berarti.
+            </p>
+        </article>
+
+        <article class="moment">
+            <h3>Menjalin Cerita</h3>
+            <p>
+                Hari demi hari mengajarkan kami arti
+                saling memahami, menjaga, dan tumbuh bersama.
+            </p>
+        </article>
+
+        <article class="moment">
+            <h3>Hari Bahagia</h3>
+            <p>
+                Dengan adat Minangkabau dan doa keluarga,
+                kami memulai perjalanan baru sebagai satu keluarga.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-card">
+            Suntiang & Songket
+        </div>
+
+        <div class="gallery-card">
+            Rumah Gadang
+        </div>
+
+        <div class="gallery-card">
+            Sirih & Bunga
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+    <p class="eyebrow">
+        With Love & Gratitude
+    </p>
+
+    <h2>
+        Sampai Bertemu<br>
+        di Hari Bahagia
+    </h2>
+
+    <p>
+        Kehadiran dan doa restu Anda merupakan
+        kebahagiaan bagi kami dan keluarga.
+    </p>
+
+    <button class="reveal-btn" onclick="revealMessage()">
+        Buka Pesan Spesial ♡
+    </button>
+
+    <div id="secretMessage" class="note hidden">
+        Terima kasih telah menjadi bagian dari momen istimewa ini.
+        Semoga setiap langkah baru selalu dipenuhi cinta,
+        keberkahan, dan kebahagiaan. ♡
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> LUVVORA · A Little World of Magic
+</footer>
+
+<script>
+
+// FOOTER YEAR
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+// FLOATING DECORATIONS
+
+const floatLayer = document.querySelector('.floating');
+
+if (floatLayer) {
+
+    const symbols = ['✦', '✧', '♡', '❀'];
+
+    for (let i = 0; i < 22; i++) {
+
+        const item = document.createElement('span');
+
+        item.className = 'float-item';
+
+        item.textContent = symbols[i % symbols.length];
+
+        item.style.left = (Math.random() * 100) + '%';
+
+        item.style.animationDelay =
+            (Math.random() * 9) + 's';
+
+        item.style.animationDuration =
+            (8 + Math.random() * 8) + 's';
+
+        item.style.fontSize =
+            (13 + Math.random() * 18) + 'px';
+
+        floatLayer.appendChild(item);
+    }
+}
+
+// SCROLL REVEAL
+
+const moments = document.querySelectorAll('.moment');
+
+if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.18
+    });
+
+    moments.forEach(moment => {
+        observer.observe(moment);
+    });
+
+} else {
+
+    moments.forEach(moment => {
+        moment.classList.add('visible');
+    });
+
+}
+
+// SECRET MESSAGE
+
+function revealMessage() {
+
+    const box = document.getElementById('secretMessage');
+
+    box.classList.toggle('hidden');
+
+    if (!box.classList.contains('hidden')) {
+
+        box.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -125,13 +125,10 @@ document.addEventListener("DOMContentLoaded", function () {
             description: "A beautiful beginning deserves a magical invitation.",
 
             designs: [
-                {
-                    name: "Cinderella Royal",
-                    description: "Undangan pernikahan bernuansa kerajaan dongeng yang elegan.",
-                    decoration: "A Royal Wedding",
-                    color: "linear-gradient(135deg, #bda4cf, #756080)",
-                    preview: "preview.html"
-                }
+                { name: "Cinderella Royal", description: "Undangan pernikahan bernuansa kerajaan dongeng yang elegan.", decoration: "A Royal Wedding", color: "linear-gradient(135deg, #bda4cf, #756080)", preview: "preview.html" },
+                { name: "Adat Minangkabau", description: "Nuansa marun dan emas dengan sentuhan tradisi Minang.", decoration: "A Royal Minang Wedding", color: "linear-gradient(135deg, #a43f51, #d5a45c)", preview: "wedding-minang-preview.html" },
+                { name: "Adat Jawa", description: "Elegan dan klasik dengan inspirasi budaya Jawa.", decoration: "A Javanese Wedding", color: "linear-gradient(135deg, #9a7b54, #d8c69b)", preview: "wedding-jawa-preview.html" },
+                { name: "Adat Sunda", description: "Lembut, natural, dan anggun dengan nuansa Pasundan.", decoration: "A Sundanese Wedding", color: "linear-gradient(135deg, #78977f, #d7e5d5)", preview: "wedding-sunda-preview.html" }
             ]
         },
 
@@ -144,13 +141,10 @@ document.addEventListener("DOMContentLoaded", function () {
             description: "Make every birthday celebration feel extra magical.",
 
             designs: [
-                {
-                    name: "Cute Fairytale",
-                    description: "Undangan ulang tahun dengan suasana pastel yang manis dan karakter hutan yang menggemaskan.",
-                    decoration: "A Magical Birthday",
-                    color: "linear-gradient(135deg, #f4cbdc, #c58eaf)",
-                    preview: "birthday-preview.html"
-                }
+                { name: "Cute Fairytale", description: "Undangan ulang tahun dengan suasana pastel yang manis dan karakter hutan yang menggemaskan.", decoration: "A Magical Birthday", color: "linear-gradient(135deg, #f4cbdc, #c58eaf)", preview: "birthday-preview.html" },
+                { name: "Sweet Seventeen", description: "Pesta 17 tahun dengan bunga, balon, dan kue bernuansa pastel.", decoration: "Finally Seventeen", color: "linear-gradient(135deg, #e9a9c7, #a88bb9)", preview: "sweet-seventeen-preview.html" },
+                { name: "Corporate Birthday", description: "Undangan ulang tahun perusahaan yang formal dan profesional.", decoration: "Corporate Celebration", color: "linear-gradient(135deg, #203b60, #7290b3)", preview: "corporate-birthday-preview.html" },
+                { name: "Wedding Anniversary Party", description: "Undangan pesta perayaan anniversary pernikahan.", decoration: "Still Us, Always", color: "linear-gradient(135deg, #d8a4ae, #815d70)", preview: "anniversary-party-preview.html" }
             ]
         },
 
@@ -205,13 +199,8 @@ document.addEventListener("DOMContentLoaded", function () {
             description: "Send a birthday surprise that feels unforgettable.",
 
             designs: [
-                {
-                    name: "Birthday Surprise",
-                    description: "Ucapan ulang tahun interaktif dengan kejutan spesial.",
-                    decoration: "Happy Birthday!",
-                    color: "linear-gradient(135deg, #f5c6d8, #d88eaf)",
-                    preview: "birthday-greeting-preview.html"
-                }
+                { name: "Birthday Surprise", description: "Ucapan ulang tahun interaktif dengan kejutan spesial.", decoration: "Happy Birthday!", color: "linear-gradient(135deg, #f5c6d8, #d88eaf)", preview: "birthday-greeting-preview.html" },
+                { name: "From My Love", description: "Ucapan dari pasangan dengan animasi hati dan galeri kenangan.", decoration: "Happy Birthday, My Love", color: "linear-gradient(135deg, #e7a4bd, #9b6b91)", preview: "birthday-from-partner-preview.html" }
             ]
         },
 
@@ -224,13 +213,8 @@ document.addEventListener("DOMContentLoaded", function () {
             description: "Celebrate a love story filled with beautiful memories.",
 
             designs: [
-                {
-                    name: "Our Little Story",
-                    description: "Ucapan anniversary romantis untuk cerita yang istimewa.",
-                    decoration: "Our Little Story",
-                    color: "linear-gradient(135deg, #e7b8c4, #b77c94)",
-                    preview: "anniversary-preview.html"
-                }
+                { name: "Our Little Story", description: "Ucapan anniversary romantis untuk cerita yang istimewa.", decoration: "Our Little Story", color: "linear-gradient(135deg, #e7b8c4, #b77c94)", preview: "anniversary-preview.html" },
+                { name: "Anniversary Party", description: "Undangan perayaan anniversary pernikahan bersama keluarga dan sahabat.", decoration: "Still Us, Always", color: "linear-gradient(135deg, #d8a4ae, #815d70)", preview: "anniversary-party-preview.html" }
             ]
         },
 
@@ -287,6 +271,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     decoration: "You Did It!",
                     color: "linear-gradient(135deg, #f2dfad, #c9a96e)",
                     preview: "congratulations-preview.html"
+                },
+                {
+                    name: "Wedding Wishes",
+                    description: "Ucapan selamat menikah dari sahabat atau keluarga dengan pesan personal.",
+                    decoration: "To the Newlyweds",
+                    color: "linear-gradient(135deg, #a99bcf, #e6c3d2)",
+                    preview: "wedding-wishes-friend-preview.html"
                 }
             ]
         },
