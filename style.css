@@ -1,15 +1,26 @@
-/* =====================================
+/* =========================================
    LUVVORA — A LITTLE WORLD OF MAGIC
-   Main Website Styling
-===================================== */
+   Main Stylesheet
+========================================= */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+
+/* =========================================
+   1. BASIC SETTINGS
+========================================= */
 
 :root {
     --cream: #fffaf5;
-    --pink: #f5dce5;
-    --lavender: #e8e0f4;
-    --plum: #59415f;
-    --gold: #c5a46d;
-    --text: #65566a;
+    --cream-dark: #f8eee9;
+    --pink: #f4dce6;
+    --pink-dark: #e8bfd0;
+    --lavender: #e8e0f2;
+    --purple: #947ca9;
+    --plum: #57445f;
+    --gold: #c5a36c;
+    --text: #716477;
     --white: #ffffff;
 }
 
@@ -17,61 +28,93 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
     background: var(--cream);
     color: var(--text);
     font-family: 'Poppins', sans-serif;
+    font-weight: 300;
     overflow-x: hidden;
 }
 
-/* NAVIGATION */
-
-.navbar {
-    width: 100%;
-    min-height: 85px;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 250, 245, 0.94);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(197, 164, 109, 0.15);
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-.logo {
-    text-decoration: none;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 3px;
+button {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--pink-dark);
     color: var(--plum);
 }
 
-.logo span {
-    color: var(--gold);
-    font-size: 18px;
-    margin-left: 4px;
+
+/* =========================================
+   2. NAVIGATION
+========================================= */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    padding: 24px 7%;
 }
 
-.navbar nav {
+.nav-container {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.logo,
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--plum);
+    white-space: nowrap;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--gold);
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
     gap: 30px;
 }
 
-.navbar nav a {
-    text-decoration: none;
-    color: var(--text);
-    font-size: 12px;
-    transition: 0.3s;
+.nav-links a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s ease;
 }
 
-.navbar nav a:hover {
+.nav-links a:hover {
     color: var(--gold);
 }
 
@@ -79,125 +122,159 @@ body {
     padding: 12px 22px;
     border: 1px solid var(--gold);
     border-radius: 30px;
-    text-decoration: none;
-    color: var(--plum);
-    font-size: 11px;
-    transition: 0.3s;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s ease;
 }
 
 .nav-button:hover {
     background: var(--plum);
-    color: white;
     border-color: var(--plum);
+    color: white;
 }
 
-/* HERO SECTION */
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
 
 .hero {
-    min-height: 690px;
     position: relative;
+    isolation: isolate;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    width: 100%;
+    min-height: 800px;
+    height: 100vh;
+    max-height: 1050px;
     overflow: hidden;
+    text-align: center;
 
     background:
-        radial-gradient(ellipse at 15% 20%, rgba(245, 220, 229, 0.9), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(232, 224, 244, 0.9), transparent 40%),
-        linear-gradient(135deg, #fffaf5, #fdf1f3, #f5effb);
+        radial-gradient(
+            ellipse at 50% 40%,
+            #fffdfc 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #f7e7ed,
+            #e9e3f5 55%,
+            #f9e9e3
+        );
 }
 
 .hero::before,
 .hero::after {
     content: "";
     position: absolute;
-    width: 430px;
-    height: 430px;
-    border: 1px solid rgba(197, 164, 109, 0.22);
+    z-index: -1;
+    width: 480px;
+    height: 480px;
     border-radius: 50%;
+    filter: blur(85px);
+    opacity: .5;
+    pointer-events: none;
 }
 
 .hero::before {
-    top: -240px;
-    left: -150px;
+    background: #f2c9d9;
+    top: 100px;
+    left: -180px;
 }
 
 .hero::after {
-    bottom: -270px;
-    right: -130px;
+    background: #d9c9ef;
+    right: -180px;
+    bottom: 0;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(255,255,255,.3);
+    pointer-events: none;
 }
 
 .hero-content {
-    max-width: 850px;
-    padding: 80px 25px;
     position: relative;
-    z-index: 2;
+    z-index: 3;
+    width: 100%;
+    max-width: 900px;
+    padding: 100px 25px 150px;
+    animation: heroAppear 1.4s ease both;
 }
 
-.eyebrow,
-.section-label {
+.hero-eyebrow,
+.section-eyebrow {
     color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: 10px;
     font-weight: 500;
-    margin-bottom: 25px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
 }
 
 .hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(52px, 8vw, 90px);
-    line-height: 1.05;
-    font-weight: 500;
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: .98;
+    font-weight: 400;
     color: var(--plum);
-    margin-bottom: 25px;
 }
 
-.hero h1 span {
+.hero h1 span,
+.section-heading h2 span,
+.contact-content h2 span {
     font-family: 'Allura', cursive;
-    color: #bb8ca7;
+    color: var(--purple);
+    font-size: 1.25em;
     font-weight: 400;
-    font-size: 1.12em;
 }
 
 .hero-description {
-    max-width: 570px;
-    margin: 0 auto;
-    font-size: 13px;
-    line-height: 2;
-    color: #817184;
+    max-width: 480px;
+    margin: 28px auto;
+    font-size: 12px;
+    line-height: 2.1;
 }
 
 .hero-buttons {
-    margin-top: 35px;
     display: flex;
     justify-content: center;
-    gap: 15px;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
 }
 
 .primary-button,
 .secondary-button {
+    display: inline-block;
     padding: 15px 27px;
-    border-radius: 35px;
-    text-decoration: none;
-    font-size: 12px;
-    transition: 0.3s;
+    border-radius: 40px;
+    font-size: 11px;
+    letter-spacing: .5px;
+    transition: .4s ease;
 }
 
 .primary-button {
     background: var(--plum);
     color: white;
-    box-shadow: 0 8px 25px rgba(89, 65, 95, 0.15);
+    box-shadow: 0 10px 25px rgba(87,68,95,.16);
 }
 
 .primary-button:hover {
-    background: #806187;
+    background: var(--purple);
     transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(87,68,95,.2);
 }
 
 .secondary-button {
-    border: 1px solid var(--gold);
+    border: 1px solid rgba(87,68,95,.35);
     color: var(--plum);
 }
 
@@ -206,297 +283,1295 @@ body {
     transform: translateY(-4px);
 }
 
-.hero-note {
+.hero-signature {
     margin-top: 30px;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 16px;
-    color: #b28c9f;
+    font-family: 'Allura', cursive;
+    font-size: 30px;
+    color: var(--purple);
 }
 
 .hero-decoration {
     position: absolute;
+    z-index: 2;
     color: var(--gold);
-    opacity: 0.7;
-    animation: sparkle 3s ease-in-out infinite;
+    animation: twinkle 3s ease-in-out infinite;
+    pointer-events: none;
 }
 
-.star-one {
-    top: 20%;
-    left: 17%;
-    font-size: 40px;
+.hero-star-one {
+    top: 25%;
+    left: 18%;
+    font-size: 35px;
 }
 
-.star-two {
-    top: 27%;
-    right: 18%;
-    font-size: 28px;
+.hero-star-two {
+    top: 34%;
+    right: 20%;
+    font-size: 27px;
     animation-delay: 1s;
 }
 
-.star-three {
-    bottom: 22%;
-    left: 23%;
-    font-size: 25px;
+.hero-star-three {
+    bottom: 23%;
+    left: 25%;
+    font-size: 20px;
     animation-delay: 1.5s;
 }
 
-@keyframes sparkle {
-    0%, 100% {
-        transform: scale(0.8) rotate(0deg);
-        opacity: 0.4;
-    }
-
-    50% {
-        transform: scale(1.3) rotate(30deg);
-        opacity: 1;
-    }
+.hero-star-four {
+    bottom: 30%;
+    right: 24%;
+    font-size: 36px;
+    animation-delay: .5s;
 }
 
 .hero-bottom {
     position: absolute;
-    bottom: 25px;
+    z-index: 4;
+    bottom: 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    font-size: 9px;
+    gap: 10px;
+    font-size: 8px;
     letter-spacing: 3px;
-    color: #a48c9b;
+    color: var(--purple);
 }
 
-.scroll-line {
+.scroll-arrow {
+    font-size: 20px;
+    color: var(--gold);
+    animation: arrowMove 1.5s infinite;
+}
+
+
+/* =========================================
+   4. FAIRYTALE CASTLE
+========================================= */
+
+.fairytale-scene {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(850px, 100%);
+    height: 330px;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.fairytale-moon {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #fff9ed;
+    box-shadow: 0 0 50px rgba(255,255,255,.8);
+}
+
+.castle {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 430px;
+    height: 235px;
+}
+
+.castle-tower {
+    position: absolute;
+    bottom: 0;
+    width: 95px;
+    height: 170px;
+}
+
+.castle-tower-left {
+    left: 25px;
+}
+
+.castle-tower-right {
+    right: 25px;
+}
+
+.castle-roof {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 85px solid #b9a5c9;
+}
+
+.castle-tower .castle-body {
+    position: absolute;
+    bottom: 0;
+    width: 95px;
+    height: 95px;
+    background: linear-gradient(
+        90deg,
+        #e7d7e8,
+        #fff0ee,
+        #ddc9df
+    );
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+.castle-window {
+    position: absolute;
+    top: 28px;
+    left: 34px;
+    width: 25px;
+    height: 38px;
+    border-radius: 20px 20px 0 0;
+    background: #d7b9c9;
+    border: 2px solid #fff6ec;
+}
+
+.castle-center {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 220px;
+}
+
+.castle-roof-center {
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 105px;
+    border-bottom-color: #a994bc;
+}
+
+.castle-main-body {
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 125px;
+    background: linear-gradient(
+        90deg,
+        #e9d8e8,
+        #fff0eb,
+        #e6d5e9
+    );
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+.castle-door {
+    position: absolute;
+    bottom: 0;
+    left: 75px;
+    width: 50px;
+    height: 83px;
+    border-radius: 28px 28px 0 0;
+    background: #a88ba9;
+    border: 3px solid #f7e8df;
+}
+
+.window-left,
+.window-right {
+    top: 20px;
+    width: 23px;
     height: 35px;
-    width: 1px;
-    background: var(--gold);
 }
 
-/* INTRODUCTION */
+.window-left {
+    left: 30px;
+}
 
-.intro {
-    padding: 110px 8%;
+.window-right {
+    left: auto;
+    right: 30px;
+}
+
+.castle-ground {
+    position: absolute;
+    bottom: -50px;
+    left: -10%;
+    width: 120%;
+    height: 110px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.5),
+        rgba(255,255,255,0)
+    );
+}
+
+
+/* =========================================
+   5. INTERACTIVE CASTLE GATE
+========================================= */
+
+.castle-gate {
+    position: absolute;
+    z-index: 5;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    width: 112px;
+    height: 110px;
+    padding: 0;
+    overflow: visible;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--gold);
+    border-bottom: none;
+    border-radius: 55px 55px 0 0;
+    pointer-events: auto;
+}
+
+.gate-panel {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #a88baa, #80698e);
+    border: 2px solid #ead5b1;
+    box-shadow: inset 0 0 12px rgba(255,255,255,.2);
+    transition: transform 1.5s cubic-bezier(.65,0,.35,1);
+}
+
+.gate-left {
+    transform-origin: left center;
+    border-radius: 55px 0 0 0;
+    border-right: 1px solid #e8d1a7;
+}
+
+.gate-right {
+    transform-origin: right center;
+    border-radius: 0 55px 0 0;
+    border-left: 1px solid #e8d1a7;
+}
+
+.castle-gate.opened .gate-left {
+    transform: perspective(500px) rotateY(-115deg);
+}
+
+.castle-gate.opened .gate-right {
+    transform: perspective(500px) rotateY(115deg);
+}
+
+.castle-gate.opened {
+    pointer-events: none;
+}
+
+.gate-instruction {
+    position: absolute;
+    z-index: 6;
+    bottom: 135px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: var(--plum);
+    font-size: 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    animation: gatePulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.castle-gate.opened ~ .gate-instruction {
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+@keyframes gatePulse {
+    0%, 100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   6. GENERAL SECTION
+========================================= */
+
+.section-padding {
+    padding: 110px 9%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 65px;
     text-align: center;
 }
 
-.intro h2,
-.greetings-section h2,
-.portfolio-section h2,
-.pricing-section h2,
-.contact-section h2 {
+.section-heading h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 5vw, 58px);
-    font-weight: 500;
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.1;
+    font-weight: 400;
     color: var(--plum);
-    line-height: 1.15;
-    margin-bottom: 20px;
 }
 
-.intro > p:not(.section-label),
-.greetings-section > p:not(.section-label),
-.portfolio-section > p:not(.section-label),
-.pricing-section > p:not(.section-label),
-.contact-section > p:not(.section-label) {
+.section-heading > p:last-child {
+    margin-top: 20px;
     font-size: 12px;
     line-height: 2;
-    max-width: 560px;
-    margin: 0 auto;
-    color: #887a88;
 }
 
-.category-grid {
-    margin-top: 60px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
 
-.category-card {
-    padding: 45px 25px;
-    background: white;
-    border: 1px solid rgba(197, 164, 109, 0.2);
-    border-radius: 5px;
-    transition: 0.4s;
-}
+/* =========================================
+   7. INTRODUCTION
+========================================= */
 
-.category-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(89, 65, 95, 0.08);
-}
-
-.category-icon {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.category-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--plum);
-    margin-bottom: 12px;
-}
-
-.category-card p {
-    font-size: 11px;
-    line-height: 2;
-    color: #887a88;
-    margin-bottom: 20px;
-}
-
-.category-card a {
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 11px;
-}
-
-/* OTHER SECTIONS */
-
-.greetings-section,
-.portfolio-section,
-.pricing-section,
-.contact-section {
-    padding: 110px 8%;
-    text-align: center;
-}
-
-.greetings-section {
-    background: linear-gradient(135deg, #f6e5eb, #eee8f8);
-}
-
-.portfolio-section {
+.intro-section {
     background: var(--cream);
 }
 
-.pricing-section {
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.intro-card {
+    padding: 45px 28px;
+    text-align: center;
+    border: 1px solid #eee2e6;
+    background: rgba(255,255,255,.75);
+    border-radius: 150px 150px 25px 25px;
+    transition: .4s ease;
+}
+
+.intro-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(87,68,95,.08);
+}
+
+.intro-icon {
+    margin-bottom: 20px;
+    font-size: 38px;
+}
+
+.intro-card h3 {
+    margin-bottom: 12px;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+}
+
+.intro-card p {
+    font-size: 11px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   8. INVITATION CATEGORIES
+========================================= */
+
+.invitations-section {
     background: #f8f0f2;
 }
 
-.contact-section {
-    background: linear-gradient(135deg, #eae2f1, #f9e9ed);
+.invitation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
 }
 
-/* FOOTER */
-
-footer {
-    background: #59415f;
-    color: #f8edf3;
-    text-align: center;
-    padding: 45px 20px;
+.invitation-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #f0e3e9;
+    border-radius: 8px;
+    transition: .4s ease;
 }
 
-footer .logo {
-    color: white;
+.invitation-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 40px rgba(87,68,95,.12);
 }
 
-footer p {
+.invitation-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 220px;
+    font-size: 65px;
+    position: relative;
+    overflow: hidden;
+}
+
+.invitation-image span {
+    transition: transform .5s ease;
+}
+
+.invitation-card:hover .invitation-image span {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.wedding-image {
+    background: linear-gradient(135deg, #f4e1e7, #e9dce9);
+}
+
+.birthday-image {
+    background: linear-gradient(135deg, #f8e9d9, #f3dfe0);
+}
+
+.graduation-image {
+    background: linear-gradient(135deg, #e8e2f2, #dcd9ec);
+}
+
+.baby-image {
+    background: linear-gradient(135deg, #e7edf0, #e9e0ed);
+}
+
+.invitation-info {
+    padding: 25px 20px;
+}
+
+.card-category {
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.invitation-info h3 {
+    margin: 8px 0;
+    color: var(--plum);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    margin: 12px 0;
+    font-size: 29px;
 }
 
-footer small {
+.invitation-info > p:not(.card-category) {
+    min-height: 45px;
+    margin-bottom: 18px;
     font-size: 10px;
-    opacity: 0.7;
+    line-height: 1.9;
 }
 
-/* RESPONSIVE */
+.invitation-info a {
+    display: inline-block;
+    color: var(--plum);
+    font-size: 10px;
+    font-weight: 500;
+    transition: .3s;
+}
 
-@media (max-width: 900px) {
+.invitation-info a:hover {
+    color: var(--gold);
+}
 
-    .navbar {
-        padding: 18px 5%;
+
+/* =========================================
+   9. DIGITAL GREETINGS
+========================================= */
+
+.greetings-section {
+    background: #fffaf6;
+}
+
+.greeting-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.greeting-card {
+    padding: 40px 25px;
+    text-align: center;
+    background: white;
+    border: 1px solid #f1e7ec;
+    border-radius: 8px;
+    transition: .4s ease;
+}
+
+.greeting-card:hover {
+    transform: translateY(-8px);
+    background: #fbf2f6;
+    border-color: var(--pink-dark);
+    box-shadow: 0 12px 30px rgba(87,68,95,.06);
+}
+
+.greeting-card > span {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+.greeting-card h3 {
+    margin-bottom: 10px;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+}
+
+.greeting-card p {
+    min-height: 40px;
+    margin-bottom: 18px;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.greeting-card a {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.greeting-card a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================
+   10. OUR CREATIONS
+========================================= */
+
+.creations-section {
+    background: linear-gradient(135deg, #f1eaf5, #f9e9ed);
+}
+
+.creation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.creation-item {
+    text-align: center;
+}
+
+.creation-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 8px;
+    font-size: 75px;
+    transition: .4s ease;
+}
+
+.creation-item:hover .creation-placeholder {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(87,68,95,.1);
+}
+
+.creation-item p {
+    margin-top: 15px;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+
+/* =========================================
+   11. PRICING
+========================================= */
+
+.pricing-section {
+    background: var(--cream);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.pricing-card {
+    position: relative;
+    padding: 45px 28px;
+    text-align: center;
+    background: white;
+    border: 1px solid #eee1e6;
+    border-radius: 8px;
+    transition: .4s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(87,68,95,.09);
+}
+
+.pricing-featured {
+    background: linear-gradient(145deg, #f1e8f5, #f8e8ec);
+    border-color: #e3d4e7;
+}
+
+.popular-label {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 18px;
+    background: var(--plum);
+    color: white;
+    border-radius: 30px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.pricing-label {
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.pricing-card h3 {
+    margin: 15px 0;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 500;
+}
+
+.pricing-price {
+    margin: 20px 0;
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    font-weight: 600;
+}
+
+.pricing-price span {
+    font-size: 20px;
+}
+
+.pricing-card > p:not(.pricing-label) {
+    min-height: 40px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.pricing-card ul {
+    margin: 25px 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.pricing-card li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f1e9ed;
+    font-size: 10px;
+}
+
+.pricing-card li::before {
+    content: "✧";
+    margin-right: 10px;
+    color: var(--gold);
+}
+
+.pricing-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 13px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--plum);
+    font-size: 10px;
+    transition: .3s ease;
+}
+
+.pricing-button:hover {
+    background: var(--plum);
+    color: white;
+    border-color: var(--plum);
+}
+
+
+/* =========================================
+   12. CONTACT
+========================================= */
+
+.contact-section {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255,255,255,.6),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #e9deef, #f6e0e7);
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.contact-content h2 {
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 75px);
+    line-height: 1;
+    font-weight: 400;
+}
+
+.contact-content > p:not(.section-eyebrow) {
+    max-width: 450px;
+    margin: 25px auto 30px;
+    font-size: 11px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+.footer {
+    padding: 55px 20px;
+    text-align: center;
+    background: #fffaf7;
+}
+
+.footer > p {
+    margin: 5px 0 20px;
+    font-family: 'Allura', cursive;
+    font-size: 25px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    font-size: 10px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    color: #a99da9;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+/* =========================================
+   14. FLOATING MAGIC STARS
+========================================= */
+
+.floating-star {
+    position: absolute;
+    z-index: 2;
+    color: var(--gold);
+    font-size: 17px;
+    pointer-events: none;
+    opacity: 0;
+    animation: floatingMagic 5s ease-in-out infinite;
+}
+
+@keyframes floatingMagic {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(.6) rotate(0deg);
     }
 
-    .navbar nav {
+    30% {
+        opacity: .8;
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.2) rotate(25deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-35px) scale(.7) rotate(45deg);
+    }
+}
+
+
+/* =========================================
+   15. SCROLL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   16. KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(20deg);
+    }
+}
+
+@keyframes arrowMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+
+/* =========================================
+   17. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 22px 5%;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .invitation-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-grid {
         gap: 15px;
+    }
+
+    .pricing-card {
+        padding: 40px 18px;
+    }
+
+}
+
+
+/* =========================================
+   18. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 18px 15px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 8px;
     }
 
     .nav-button {
         display: none;
     }
 
-    .category-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-        position: relative;
-    }
-
-    .navbar nav {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-    }
-
-    .navbar nav a {
-        font-size: 10px;
-    }
-
     .hero {
-        min-height: 620px;
+        min-height: 760px;
+        height: 100svh;
     }
 
     .hero-content {
-        padding: 65px 20px;
+        padding: 130px 20px 170px;
+    }
+
+    .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
     }
 
     .hero h1 {
-        font-size: 52px;
+        font-size: clamp(48px, 12vw, 65px);
     }
 
     .hero-description {
-        font-size: 11px;
+        max-width: 350px;
+        font-size: 10px;
     }
 
-    .category-grid {
-        grid-template-columns: 1fr;
+    .hero-buttons {
+        gap: 10px;
     }
 
-    .intro,
-    .greetings-section,
-    .portfolio-section,
-    .pricing-section,
-    .contact-section {
-        padding: 80px 7%;
+    .primary-button,
+    .secondary-button {
+        padding: 13px 18px;
+        font-size: 9px;
     }
 
-    .star-one {
+    .hero-signature {
+        font-size: 25px;
+    }
+
+    .hero-decoration {
+        opacity: .6;
+    }
+
+    .hero-star-one {
         left: 7%;
     }
 
-    .star-two {
+    .hero-star-two {
         right: 7%;
     }
+
+    .fairytale-scene {
+        height: 250px;
+        opacity: .5;
+    }
+
+    .castle {
+        transform: translateX(-50%) scale(.72);
+        transform-origin: bottom center;
+    }
+
+    .fairytale-moon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .castle-gate {
+        transform: translateX(-50%) scale(.72);
+        transform-origin: bottom center;
+    }
+
+    .gate-instruction {
+        bottom: 110px;
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .section-padding {
+        padding: 75px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 45px;
+    }
+
+    .intro-grid,
+    .invitation-grid,
+    .greeting-grid,
+    .creation-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-card {
+        padding: 35px 25px;
+    }
+
+    .invitation-image {
+        height: 230px;
+    }
+
+    .creation-placeholder {
+        min-height: 230px;
+    }
+
+    .pricing-card {
+        padding: 40px 25px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
 }
 
-/* SCROLL REVEAL ANIMATION */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
-}
-
-.revealed {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* ACCESSIBILITY */
+/* =========================================
+   19. REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+/* ========================================
+   LUVVORA CATALOG PAGE
+======================================== */
+
+.catalog-hero {
+    min-height: 390px;
+    padding: 150px 20px 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, #eadff2 0%, transparent 35%),
+        linear-gradient(135deg, #fff5f3, #f2e8f5, #fffaf5);
+}
+
+.catalog-hero::before,
+.catalog-hero::after {
+    content: "✧";
+    position: absolute;
+    color: #c5a36c;
+    font-size: 55px;
+    opacity: 0.65;
+    animation: catalogSparkle 4s ease-in-out infinite;
+}
+
+.catalog-hero::before {
+    top: 25%;
+    left: 15%;
+}
+
+.catalog-hero::after {
+    right: 15%;
+    bottom: 20%;
+    animation-delay: 2s;
+}
+
+.catalog-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.catalog-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 70px);
+    color: var(--plum);
+    margin: 15px 0;
+}
+
+.catalog-hero-content > p:not(.hero-eyebrow) {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.catalog-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--plum);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.catalog-back:hover {
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.catalog-section {
+    background: var(--cream);
+    min-height: 500px;
+}
+
+.catalog-grid {
+    max-width: 1150px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.catalog-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(87, 68, 95, 0.08);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.catalog-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(87, 68, 95, 0.15);
+}
+
+.catalog-card-image {
+    height: 270px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.catalog-card-image::before {
+    content: "✧";
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    color: #fff;
+    opacity: 0.8;
+}
+
+.catalog-card-image span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+}
+
+.catalog-card-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.catalog-card-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--plum);
+    margin-bottom: 8px;
+}
+
+.catalog-card-info p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.catalog-order-button {
+    display: inline-block;
+    padding: 11px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--plum);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.catalog-order-button:hover {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: white;
+}
+
+.catalog-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text);
+}
+
+@keyframes catalogSparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.45;
+    }
+    50% {
+        transform: scale(1.3) rotate(25deg);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 850px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .catalog-hero {
+        min-height: 340px;
+        padding: 130px 20px 70px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .catalog-card-image {
+        height: 250px;
     }
 }

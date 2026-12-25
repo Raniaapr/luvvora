@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Did It! — LUVVORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream:#fffaf0;
+    --pink:#f7dce5;
+    --lavender:#e8e0f5;
+    --gold:#c5a46d;
+    --plum:#554267;
+    --text:#594d60;
+    --white:#fff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+    background:var(--cream);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+.cover {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:35px 20px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 20%,#fff 0 3%,transparent 25%),
+      radial-gradient(circle at 85% 75%,#f4dce9 0 2%,transparent 30%),
+      linear-gradient(135deg,#f9e9e9,#eee7f8 55%,#fff5df);
+}
+.cover-card {
+    position:relative;
+    z-index:2;
+    max-width:650px;
+    padding:55px 35px;
+    background:#ffffffa8;
+    border:1px solid #fff;
+    border-radius:180px 180px 35px 35px;
+    box-shadow:0 20px 70px #7b63801c;
+    backdrop-filter:blur(8px);
+}
+.cover-symbol {font-size:55px;margin-bottom:20px}
+.eyebrow {
+    font-size:10px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#a58b68;
+}
+.cover h1 {
+    font:600 clamp(55px,10vw,95px)/.95 'Cormorant Garamond',serif;
+    color:var(--plum);
+    margin:22px 0;
+}
+.cover h1 span {
+    display:block;
+    font:42px 'Allura',cursive;
+    color:#bd8da9;
+    margin-top:14px;
+}
+.cover p {font-size:12px;line-height:2;max-width:400px;margin:0 auto 28px}
+.open-btn,.action-btn {
+    border:0;
+    background:var(--plum);
+    color:white;
+    border-radius:40px;
+    padding:14px 28px;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+.open-btn:hover,.action-btn:hover {transform:translateY(-3px);background:#795e8c}
+.decor {
+    position:absolute;
+    color:#c3a4bd;
+    animation:twinkle 3s infinite alternate;
+}
+.d1 {top:12%;left:12%;font-size:35px}
+.d2 {top:20%;right:12%;font-size:25px}
+.d3 {bottom:13%;left:18%;font-size:28px}
+.d4 {bottom:20%;right:15%;font-size:40px}
+@keyframes twinkle {to{transform:scale(1.3) rotate(20deg);opacity:.4}}
+#invitation {display:none}
+nav {
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#fffaf0eF;
+    backdrop-filter:blur(12px);
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee4e9;
+}
+nav a {
+    color:var(--plum);
+    text-decoration:none;
+    font-size:10px;
+    margin:0 12px;
+}
+section {padding:85px 20px}
+.section-inner {max-width:850px;margin:auto;text-align:center}
+.kicker {
+    color:#b39370;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+.section-title {
+    font:600 clamp(38px,7vw,58px) 'Cormorant Garamond',serif;
+    color:var(--plum);
+    margin:13px 0 20px;
+}
+.intro {font-size:12px;line-height:2;max-width:550px;margin:auto}
+.achievement {
+    background:linear-gradient(140deg,#eee5f6,#fff4e6);
+}
+.certificate {
+    max-width:620px;
+    margin:35px auto 0;
+    padding:40px 25px;
+    background:#fffdf8;
+    border:1px solid #d7bd8d;
+    outline:5px double #d7bd8d;
+    outline-offset:-12px;
+    box-shadow:0 20px 45px #594d6012;
+}
+.certificate .medal {font-size:45px}
+.certificate h3 {
+    font:600 40px 'Cormorant Garamond',serif;
+    color:var(--plum);
+    margin:15px 0;
+}
+.certificate p {font-size:11px;line-height:2}
+.recipient {
+    font:42px 'Allura',cursive;
+    color:#b47e9d;
+    margin:12px 0;
+}
+.certificate small {display:block;margin-top:22px;color:#a58b68;font-size:10px}
+.journey {background:#fffaf0}
+.timeline {
+    max-width:600px;
+    margin:35px auto 0;
+    text-align:left;
+}
+.step {
+    position:relative;
+    padding:0 0 35px 40px;
+    border-left:1px solid #d9bfd2;
+}
+.step:last-child {border:0}
+.step:before {
+    content:'✦';
+    position:absolute;
+    left:-9px;
+    top:0;
+    color:#b58baa;
+    background:var(--cream);
+    padding:2px;
+}
+.step h3 {
+    font:600 25px 'Cormorant Garamond',serif;
+    color:var(--plum);
+}
+.step p {font-size:11px;line-height:1.9;margin-top:6px}
+.letter-section {
+    background:linear-gradient(135deg,#f5e4e9,#eee7f7);
+}
+.letter {
+    max-width:600px;
+    margin:30px auto;
+    padding:40px 30px;
+    background:#fffdf9;
+    border-radius:5px;
+    box-shadow:0 15px 45px #594d6015;
+    text-align:left;
+}
+.letter h3 {
+    font:38px 'Allura',cursive;
+    color:#b47e9d;
+    margin-bottom:20px;
+}
+.letter p {font-size:12px;line-height:2.1;min-height:100px}
+.signature {
+    text-align:right;
+    font:32px 'Allura',cursive;
+    color:#b47e9d;
+    margin-top:20px;
+}
+.surprise {background:#fffaf0}
+.gift {
+    font-size:80px;
+    margin:25px;
+    display:inline-block;
+    transition:.4s;
+}
+.gift:hover {transform:rotate(-12deg) scale(1.1)}
+#surpriseMessage {
+    display:none;
+    max-width:500px;
+    margin:20px auto;
+    padding:25px;
+    background:#fff;
+    border:1px solid #ead9e5;
+    border-radius:15px;
+    font:26px 'Cormorant Garamond',serif;
+    color:var(--plum);
+    line-height:1.6;
+}
+footer {
+    background:#554267;
+    color:#fff;
+    text-align:center;
+    padding:35px 20px;
+}
+footer h2 {font:35px 'Allura',cursive}
+footer p {font-size:10px;margin-top:8px;opacity:.8}
+.confetti {
+    position:fixed;
+    top:-15px;
+    z-index:99;
+    pointer-events:none;
+    animation:fall linear forwards;
+}
+@keyframes fall {
+    to {transform:translateY(110vh) rotate(700deg);opacity:0}
+}
+.music-btn {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:20;
+    border:0;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    background:var(--plum);
+    color:white;
+    font-size:18px;
+    box-shadow:0 5px 20px #0002;
+}
+@media(max-width:600px) {
+    nav a {margin:0 5px;font-size:9px}
+    section {padding:65px 18px}
+    .cover-card {padding:45px 20px}
+    .certificate {padding:35px 18px}
+    .letter {padding:30px 22px}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+    <span class="decor d1">✧</span>
+    <span class="decor d2">✦</span>
+    <span class="decor d3">✧</span>
+    <span class="decor d4">♡</span>
+
+    <div class="cover-card">
+        <div class="cover-symbol">🏆</div>
+        <div class="eyebrow">A little celebration for you</div>
+        <h1>You Did It!<span>Look how far you've come</span></h1>
+        <p>
+            Setiap usaha punya cerita, setiap perjuangan punya arti.
+            Hari ini waktunya merayakan keberhasilanmu.
+        </p>
+        <button class="open-btn" onclick="openInvitation()">BUKA UCAPAN ✧</button>
+    </div>
+</div>
+
+<div id="invitation">
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#achievement">ACHIEVEMENT</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#letter">MESSAGE</a>
+        <a href="#surprise">SURPRISE</a>
+    </nav>
+
+    <section id="home">
+        <div class="section-inner">
+            <div style="font-size:55px">🌟</div>
+            <div class="kicker">Today is your special day</div>
+            <h2 class="section-title">A Thousand Reasons to Be Proud</h2>
+            <p class="intro">
+                Selamat atas pencapaian luar biasa ini!
+                Kamu sudah melewati banyak hal untuk sampai di titik ini.
+                Semoga ini menjadi awal dari perjalanan yang jauh lebih indah.
+            </p>
+        </div>
+    </section>
+
+    <section class="achievement" id="achievement">
+        <div class="section-inner">
+            <div class="kicker">A moment worth celebrating</div>
+            <h2 class="section-title">Your Achievement</h2>
+            <p class="intro">Sebuah pencapaian yang lahir dari usaha, keberanian, dan ketekunan.</p>
+
+            <div class="certificate">
+                <div class="medal">🏅</div>
+                <div class="kicker">This special recognition belongs to</div>
+                <h3>Congratulations!</h3>
+                <div class="recipient">Nama Penerima</div>
+                <p>
+                    Atas keberhasilan meraih pencapaian yang membanggakan.
+                    Semoga setiap langkah berikutnya membawa kebahagiaan,
+                    kesempatan, dan kesuksesan yang lebih besar.
+                </p>
+                <small>WITH LOVE · LUVVORA</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey" id="journey">
+        <div class="section-inner">
+            <div class="kicker">Every step matters</div>
+            <h2 class="section-title">Your Beautiful Journey</h2>
+            <p class="intro">Karena keberhasilan bukan hanya tentang hasil, tetapi juga tentang perjalanan.</p>
+
+            <div class="timeline">
+                <div class="step">
+                    <h3>✨ The Beginning</h3>
+                    <p>Semua berawal dari sebuah mimpi dan keberanian untuk mencoba.</p>
+                </div>
+                <div class="step">
+                    <h3>🌷 The Challenges</h3>
+                    <p>Ada hari yang mudah, ada hari yang berat. Namun kamu tetap memilih untuk melangkah.</p>
+                </div>
+                <div class="step">
+                    <h3>🦋 The Growth</h3>
+                    <p>Setiap pengalaman membuatmu belajar, bertumbuh, dan menjadi lebih kuat.</p>
+                </div>
+                <div class="step">
+                    <h3>👑 The Achievement</h3>
+                    <p>Dan sekarang, lihatlah dirimu. Kamu berhasil sampai di sini. You did it!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+        <div class="section-inner">
+            <div class="kicker">A message from the heart</div>
+            <h2 class="section-title">A Little Note for You</h2>
+
+            <div class="letter">
+                <h3>Dear, Someone Special...</h3>
+                <p id="typedMessage"></p>
+                <div class="signature">With love ♡</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="surprise" id="surprise">
+        <div class="section-inner">
+            <div class="kicker">One more little thing</div>
+            <h2 class="section-title">A Surprise for You!</h2>
+            <p class="intro">Ada satu hadiah kecil yang menunggumu. Coba buka kotaknya!</p>
+            <div>
+                <button class="gift" id="giftButton" onclick="openGift()" aria-label="Buka hadiah">🎁</button>
+            </div>
+            <div id="surpriseMessage">
+                ✨ Never stop dreaming, never stop believing.
+                The best chapters of your story are still waiting to be written! ♡
+            </div>
+            <br>
+            <button class="action-btn" onclick="celebrate()">CELEBRATE AGAIN ✦</button>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Made with love by LUVVORA</h2>
+        <p>A Little World of Magic ✧</p>
+        <p>Little Moments, Big Magic.</p>
+    </footer>
+</div>
+
+<button class="music-btn" id="musicButton" onclick="toggleMusic()" style="display:none" aria-label="Putar musik">♫</button>
+
+<script>
+let audioContext;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+function openInvitation() {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('invitation').style.display = 'block';
+    document.getElementById('musicButton').style.display = 'block';
+
+    document.getElementById('invitation').scrollIntoView();
+    typeMessage();
+    celebrate();
+}
+
+const message = "Aku tahu perjalananmu tidak selalu mudah. Ada banyak usaha, doa, dan hal-hal yang mungkin tidak semua orang lihat. Namun hari ini, semua itu layak dirayakan. Jangan pernah meragukan kemampuan dirimu sendiri. Teruslah bermimpi, teruslah bertumbuh, dan jangan takut melangkah menuju hal-hal hebat berikutnya. Kamu pantas bangga pada dirimu sendiri. Selamat atas pencapaianmu! ♡";
+
+function typeMessage() {
+    const target = document.getElementById('typedMessage');
+    if (target.dataset.started) return;
+    target.dataset.started = 'true';
+    let i = 0;
+
+    function type() {
+        if (i < message.length) {
+            target.textContent += message.charAt(i);
+            i++;
+            setTimeout(type, 28);
+        }
+    }
+    type();
+}
+
+function openGift() {
+    document.getElementById('giftButton').textContent = '💝';
+    document.getElementById('surpriseMessage').style.display = 'block';
+    celebrate();
+}
+
+function celebrate() {
+    const symbols = ['✦','✧','♡','★','✨','🌸'];
+    for (let i = 0; i < 65; i++) {
+        const item = document.createElement('span');
+        item.className = 'confetti';
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.fontSize = (12 + Math.random() * 18) + 'px';
+        item.style.animationDuration = (3 + Math.random() * 4) + 's';
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 7500);
+    }
+}
+
+// Original synthesized background melody
+const melody = [523,659,784,659,587,698,880,784,659,784,988,880,784,659,587,523];
+
+function playNote(frequency, duration) {
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.055, audioContext.currentTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+}
+
+function startMusic() {
+    if (musicPlaying) return;
+
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume();
+    musicPlaying = true;
+    document.getElementById('musicButton').textContent = '♫';
+
+    musicTimer = setInterval(() => {
+        playNote(melody[noteIndex], 0.45);
+        noteIndex = (noteIndex + 1) % melody.length;
+    }, 480);
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        document.getElementById('musicButton').textContent = '♪';
+    } else {
+        startMusic();
+    }
+}
+
+</script>
+</body>
+</html>

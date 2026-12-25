@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Safari | LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #9fc5d8;
+  --deep-blue: #476b80;
+  --sage: #a8b99b;
+  --cream: #fff9ee;
+  --beige: #e8d6b8;
+  --brown: #80634d;
+  --text: #596d72;
+  --white: #fffefa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+button, input, select { font: inherit; }
+
+section { padding: 85px 20px; }
+
+.container {
+  width: min(1050px, 100%);
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a48b69;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 6vw, 52px);
+  color: var(--deep-blue);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+/* COVER */
+
+.cover {
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, #ffffff 0%, transparent 45%),
+    linear-gradient(180deg, #c9e2eb 0%, #e9f0df 65%, #f7e8d1 100%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: min(700px, 100%);
+}
+
+.cover-frame {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #ffffffb8;
+  border-radius: 35px;
+  pointer-events: none;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 7px;
+  color: var(--deep-blue);
+  font-weight: 800;
+  margin-bottom: 35px;
+}
+
+.cover-label {
+  display: inline-block;
+  padding: 9px 20px;
+  background: #ffffffa6;
+  border-radius: 30px;
+  color: var(--deep-blue);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.cover h1 {
+  font-size: clamp(43px, 9vw, 85px);
+  color: var(--deep-blue);
+  line-height: 1.05;
+  margin: 22px 0 10px;
+}
+
+.cover-script {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  color: #9a9272;
+  font-size: clamp(22px, 5vw, 36px);
+}
+
+.cover-description {
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+
+.safari-scene {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 25px auto;
+}
+
+.animal {
+  font-size: clamp(53px, 10vw, 90px);
+  display: inline-block;
+  filter: drop-shadow(0 6px 5px #5c7a7130);
+  animation: animalFloat 3.5s ease-in-out infinite;
+}
+
+.animal:nth-child(2) { animation-delay: .4s; }
+.animal:nth-child(3) { animation-delay: .8s; }
+.animal:nth-child(4) { animation-delay: 1.2s; }
+.animal:nth-child(5) { animation-delay: 1.6s; }
+
+@keyframes animalFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.cover-date {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--deep-blue);
+  margin: 20px 0;
+}
+
+.open-button {
+  border: 0;
+  background: var(--deep-blue);
+  color: white;
+  border-radius: 40px;
+  padding: 16px 32px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+  box-shadow: 0 6px 0 #355367;
+  transition: .3s;
+}
+
+.open-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #355367;
+}
+
+.cover-footer {
+  margin-top: 25px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--deep-blue);
+}
+
+/* FLOATING DECOR */
+
+.float {
+  position: absolute;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+
+.float.cloud1 { top: 10%; left: 8%; font-size: 45px; }
+.float.cloud2 { top: 18%; right: 9%; font-size: 40px; animation-delay: 2s; }
+.float.star1 { bottom: 15%; left: 10%; font-size: 30px; }
+.float.star2 { bottom: 20%; right: 12%; font-size: 28px; animation-delay: 1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-17px); }
+}
+
+/* INVITATION */
+
+#invitation {
+  display: none;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* WELCOME */
+
+.welcome {
+  text-align: center;
+  background: var(--cream);
+}
+
+.welcome .animal-row {
+  font-size: 43px;
+  margin-bottom: 18px;
+}
+
+.welcome h2 {
+  font-size: clamp(35px, 6vw, 55px);
+  color: var(--deep-blue);
+  margin: 15px 0;
+}
+
+.welcome p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* BABY PROFILE */
+
+.profile {
+  background: #e9f1e4;
+  text-align: center;
+}
+
+.profile-card {
+  max-width: 570px;
+  margin: auto;
+  background: var(--white);
+  padding: 40px 25px;
+  border-radius: 28px;
+  border: 2px dashed #b9c9b1;
+  box-shadow: 0 12px 30px #486b8012;
+}
+
+.profile-icon {
+  width: 135px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  background: #d9eaf1;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  font-size: 78px;
+  border: 7px solid white;
+}
+
+.profile-card h2 {
+  font-size: 38px;
+  color: var(--deep-blue);
+  margin: 12px 0;
+}
+
+.profile-card p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  background: #f7ead7;
+  text-align: center;
+}
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px;
+}
+
+.time-box {
+  min-width: 85px;
+  padding: 20px 12px;
+  background: var(--deep-blue);
+  color: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #355367;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 36px;
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* PARTY DETAILS */
+
+.details {
+  background: var(--cream);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.detail-card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 30px 18px;
+  text-align: center;
+  border-bottom: 5px solid var(--blue);
+}
+
+.detail-card .icon {
+  font-size: 38px;
+}
+
+.detail-card h3 {
+  font-size: 25px;
+  color: var(--deep-blue);
+  margin: 12px 0;
+}
+
+.detail-card p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ANIMALS */
+
+.animals-section {
+  background: #e9f1e4;
+}
+
+.animals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+}
+
+.animal-card {
+  padding: 23px 10px;
+  border-radius: 20px;
+  background: #fffefa;
+  text-align: center;
+  transition: .3s;
+}
+
+.animal-card:hover {
+  transform: translateY(-8px);
+}
+
+.animal-card .emoji {
+  font-size: 55px;
+}
+
+.animal-card p {
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 10px;
+  color: var(--deep-blue);
+}
+
+/* GALLERY */
+
+.gallery {
+  background: var(--cream);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-item {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d6e7e9, #f1e5ce);
+  border: 7px solid white;
+  border-radius: 20px;
+  font-size: 55px;
+  box-shadow: 0 8px 20px #0000000c;
+}
+
+/* LOCATION */
+
+.location {
+  background: #e9f1e4;
+  text-align: center;
+}
+
+.location-card {
+  max-width: 600px;
+  margin: auto;
+  background: var(--white);
+  padding: 38px 25px;
+  border-radius: 25px;
+}
+
+.location-card h3 {
+  font-size: 30px;
+  color: var(--deep-blue);
+  margin: 15px 0;
+}
+
+.location-card p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.map-button {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: white;
+  background: var(--deep-blue);
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* RSVP */
+
+.rsvp {
+  background: #f7ead7;
+  text-align: center;
+}
+
+.rsvp-card {
+  max-width: 560px;
+  margin: auto;
+  background: white;
+  border-radius: 25px;
+  padding: 38px 25px;
+}
+
+.rsvp-card h3 {
+  font-size: 30px;
+  color: var(--deep-blue);
+  margin: 12px 0;
+}
+
+.rsvp-card p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.rsvp-card input,
+.rsvp-card select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 13px;
+  border: 1px solid #d6e0dc;
+  border-radius: 12px;
+  outline: none;
+  color: var(--text);
+  background: white;
+}
+
+.rsvp-card button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: var(--deep-blue);
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  background: #405e6c;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer-brand {
+  letter-spacing: 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+footer p {
+  font-size: 11px;
+  margin-top: 12px;
+  opacity: .85;
+}
+
+footer a {
+  color: #f1dfb7;
+  text-decoration: none;
+}
+
+/* MUSIC */
+
+.music-button {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--deep-blue);
+  color: white;
+  font-size: 20px;
+  z-index: 10;
+  box-shadow: 0 5px 15px #00000020;
+  cursor: pointer;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  section { padding: 65px 17px; }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .animals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .time-box {
+    min-width: 70px;
+  }
+
+  .time-box strong { font-size: 30px; }
+
+  .animal { font-size: 60px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<header class="cover" id="cover">
+  <div class="cover-frame"></div>
+
+  <div class="float cloud1">☁️</div>
+  <div class="float cloud2">☁️</div>
+  <div class="float star1">✨</div>
+  <div class="float star2">⭐</div>
+
+  <div class="cover-content">
+    <div class="brand">L U V V O R A</div>
+
+    <div class="cover-label">A LITTLE MIRACLE IS ON THE WAY</div>
+
+    <h1>Welcome<br>Little Prince</h1>
+
+    <div class="cover-script">A Safari Baby Shower</div>
+
+    <p class="cover-description">
+      A tiny adventure is about to begin.<br>
+      Let's celebrate the arrival of our little one!
+    </p>
+
+    <div class="safari-scene">
+      <span class="animal">🐘</span>
+      <span class="animal">🦒</span>
+      <span class="animal">🦁</span>
+      <span class="animal">🐵</span>
+      <span class="animal">🦓</span>
+    </div>
+
+    <div class="cover-date">SUNDAY · 20 DECEMBER 2027</div>
+
+    <button class="open-button" id="openInvitation">
+      ✧ OPEN INVITATION ✧
+    </button>
+
+    <div class="cover-footer">A LITTLE WORLD OF MAGIC</div>
+  </div>
+</header>
+
+<!-- MAIN INVITATION -->
+<main id="invitation">
+
+  <section class="welcome">
+    <div class="container reveal">
+      <div class="animal-row">🐘 🦁 🦒</div>
+      <div class="eyebrow">A Little Miracle</div>
+      <h2>Oh, Baby!</h2>
+      <p>
+        Dengan penuh rasa syukur dan kebahagiaan,
+        kami mengundang keluarga dan sahabat untuk
+        merayakan kehadiran calon anggota keluarga
+        kecil kami dalam sebuah baby shower yang
+        penuh kehangatan dan cinta.
+      </p>
+    </div>
+  </section>
+
+  <!-- BABY PROFILE -->
+  <section class="profile">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">Our Little One</div>
+        <h2>Meet Our Little Prince</h2>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-icon">👶🏻</div>
+        <div class="eyebrow">A Baby Boy</div>
+        <h2>Baby Adam</h2>
+        <p>
+          Little hands, little feet,<br>
+          a whole lot of love so sweet.
+        </p>
+        <p style="margin-top:12px;">
+          Kami tidak sabar menyambut kehadiran
+          si kecil yang akan melengkapi kebahagiaan keluarga.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">The Celebration Is Near</div>
+        <h2>Counting Down to Baby Shower</h2>
+        <p>Hari istimewa untuk menyambut si kecil!</p>
+      </div>
+
+      <div class="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>DAYS</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>HOURS</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>MINUTES</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>SECONDS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <section class="details">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">Save the Date</div>
+        <h2>Baby Shower Details</h2>
+        <p>Catat tanggalnya dan mari berbagi kebahagiaan!</p>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="icon">📅</div>
+          <h3>Date</h3>
+          <p>Minggu<br>20 Desember 2027</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="icon">🕙</div>
+          <h3>Time</h3>
+          <p>10.00 WIB<br>Hingga selesai</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="icon">📍</div>
+          <h3>Location</h3>
+          <p>Little Garden Hall<br>Batusangkar, Sumatera Barat</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFARI ANIMALS -->
+  <section class="animals-section">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">Meet the Safari Friends</div>
+        <h2>Little Jungle Friends</h2>
+        <p>Teman-teman lucu yang ikut menyambut si kecil.</p>
+      </div>
+
+      <div class="animals-grid">
+        <div class="animal-card">
+          <div class="emoji">🐘</div>
+          <p>Ellie the Elephant</p>
+        </div>
+
+        <div class="animal-card">
+          <div class="emoji">🦁</div>
+          <p>Leo the Lion</p>
+        </div>
+
+        <div class="animal-card">
+          <div class="emoji">🦒</div>
+          <p>Gigi the Giraffe</p>
+        </div>
+
+        <div class="animal-card">
+          <div class="emoji">🐵</div>
+          <p>Momo the Monkey</p>
+        </div>
+
+        <div class="animal-card">
+          <div class="emoji">🦓</div>
+          <p>Ziggy the Zebra</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">Sweet Memories</div>
+        <h2>Our Little Gallery</h2>
+        <p>
+          Beberapa momen penuh cinta
+          sebelum kehadiran si kecil.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">🤍</div>
+        <div class="gallery-item">🧸</div>
+        <div class="gallery-item">🍼</div>
+        <div class="gallery-item">👶🏻</div>
+        <div class="gallery-item">🌿</div>
+        <div class="gallery-item">💙</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">Find Our Little Safari</div>
+        <h2>Party Location</h2>
+      </div>
+
+      <div class="location-card">
+        <div style="font-size:40px;">🌿</div>
+        <h3>Little Garden Hall</h3>
+        <p>
+          Batusangkar, Kabupaten Tanah Datar<br>
+          Sumatera Barat, Indonesia
+        </p>
+
+        <a class="map-button"
+          href="https://www.google.com/maps/search/?api=1&query=Batusangkar+Tanah+Datar"
+          target="_blank" rel="noopener">
+          OPEN GOOGLE MAPS
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+    <div class="container reveal">
+      <div class="section-heading">
+        <div class="eyebrow">We Hope to See You</div>
+        <h2>Kindly RSVP</h2>
+        <p>Konfirmasikan kehadiran Anda melalui formulir berikut.</p>
+      </div>
+
+      <div class="rsvp-card">
+        <div style="font-size:35px;">💌</div>
+        <h3>Let's Celebrate Together!</h3>
+        <p>
+          Kehadiran dan doa baik Anda
+          merupakan hadiah terindah bagi keluarga kami.
+        </p>
+
+        <form id="rsvpForm">
+          <input type="text" id="guestName"
+            placeholder="Nama lengkap" required>
+
+          <select id="attendance" required>
+            <option value="">Konfirmasi kehadiran</option>
+            <option value="Hadir">Saya akan hadir 🎉</option>
+            <option value="Tidak hadir">Mohon maaf, saya tidak dapat hadir</option>
+          </select>
+
+          <select id="guestCount">
+            <option value="1 orang">1 orang</option>
+            <option value="2 orang">2 orang</option>
+            <option value="3 orang">3 orang</option>
+            <option value="4 orang">4 orang</option>
+          </select>
+
+          <button type="submit">SEND RSVP ✨</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">L U V V O R A</div>
+    <p>Little hands, little feet, endless love.</p>
+    <p>Thank you for celebrating with us.</p>
+    <p style="margin-top:20px;">
+      <a href="index.html">Back to LUVVORA</a>
+    </p>
+  </footer>
+
+</main>
+
+<button class="music-button" id="musicButton" title="Musik">♫</button>
+
+<script>
+/* =================================
+   EDITABLE EVENT DATA
+================================= */
+
+const eventDate = new Date("December 20, 2027 10:00:00").getTime();
+
+// Ganti nomor WhatsApp penerima RSVP.
+const whatsappNumber = "6281234567890";
+
+/* =================================
+   OPEN INVITATION
+================================= */
+
+const openButton = document.getElementById("openInvitation");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
+const musicButton = document.getElementById("musicButton");
+
+openButton.addEventListener("click", () => {
+  cover.style.transition = "opacity .8s ease, transform .8s ease";
+  cover.style.opacity = "0";
+  cover.style.transform = "scale(1.03)";
+
+  setTimeout(() => {
+    cover.style.display = "none";
+    invitation.style.display = "block";
+    musicButton.style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    observeReveal();
+  }, 800);
+});
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = eventDate - now;
+
+  if (distance <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+function observeReveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+}
+
+/* =================================
+   RSVP WHATSAPP
+================================= */
+
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const attendance = document.getElementById("attendance").value;
+  const count = document.getElementById("guestCount").value;
+
+  const message =
+    `Halo, saya ingin mengonfirmasi undangan Baby Shower Baby Adam.%0A%0A` +
+    `Nama: ${encodeURIComponent(name)}%0A` +
+    `Kehadiran: ${encodeURIComponent(attendance)}%0A` +
+    `Jumlah tamu: ${encodeURIComponent(count)}%0A%0A` +
+    `Terima kasih.`;
+
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${message}`,
+    "_blank"
+  );
+});
+
+/* =================================
+   ORIGINAL BACKGROUND MELODY
+================================= */
+
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880, 698.46,
+  523.25, 659.25, 783.99, 1046.5,
+  880, 783.99, 659.25, 587.33
+];
+
+function playNote(frequency) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.6);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.65);
+}
+
+function startMusic() {
+  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  musicPlaying = true;
+  musicButton.textContent = "♫";
+
+  playNote(melody[noteIndex]);
+  noteIndex = (noteIndex + 1) % melody.length;
+
+  musicTimer = setInterval(() => {
+    playNote(melody[noteIndex]);
+    noteIndex = (noteIndex + 1) % melody.length;
+  }, 650);
+}
+
+function stopMusic() {
+  clearInterval(musicTimer);
+  musicPlaying = false;
+  musicButton.textContent = "♪";
+}
+
+musicButton.addEventListener("click", () => {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
+</script>
+
+</body>
+</html>

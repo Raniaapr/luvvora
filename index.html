@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LUVVORA - A Little World of Magic. Undangan digital dan kartu ucapan interaktif dengan sentuhan ajaib.">
+    <meta name="theme-color" content="#fff8f5">
 
     <title>LUVVORA — A Little World of Magic</title>
+    <meta name="description" content="LUVVORA menghadirkan undangan digital dan kartu ucapan interaktif dengan sentuhan magic untuk momen spesialmu.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,144 +18,445 @@
 
 <body>
 
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="#" class="logo">LUVVORA<span>✦</span></a>
+        <div class="nav-container">
+            <a href="#home" class="logo">LUVVORA<span>✦</span></a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#invitations">Invitations</a>
-            <a href="#greetings">Greetings</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#pricing">Pricing</a>
-        </nav>
+            <nav class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#invitations">Undangan</a>
+                <a href="#greetings">Kartu Ucapan</a>
+                <a href="#creations">Koleksi Kami</a>
+                <a href="#contact">Hubungi Kami</a>
+            </nav>
 
-        <a href="#contact" class="nav-button">Let's Create Magic</a>
+            <a href="#contact" class="nav-button">Mari Berkreasi</a>
+        </div>
     </header>
 
-    <main>
 
-        <section class="hero" id="home">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
 
-            <div class="hero-decoration star-one">✧</div>
-            <div class="hero-decoration star-two">✦</div>
-            <div class="hero-decoration star-three">✧</div>
+        <div class="hero-glow"></div>
 
-            <div class="hero-content">
+        <div class="hero-decoration hero-star-one">✦</div>
+        <div class="hero-decoration hero-star-two">✧</div>
+        <div class="hero-decoration hero-star-three">✧</div>
+        <div class="hero-decoration hero-star-four">✦</div>
 
-                <p class="eyebrow">✧ LITTLE MOMENTS, BIG MAGIC ✧</p>
+        <div class="hero-content">
+            <p class="hero-eyebrow">✧ A LITTLE WORLD OF MAGIC ✧</p>
 
-                <h1>
-                    Every Moment<br>
-                    Deserves a <span>Little Magic.</span>
-                </h1>
+            <h1>
+                Setiap Momen<br>
+                Pantas Memiliki <span>Keajaiban</span>
+            </h1>
 
-                <p class="hero-description">
-                    A beautiful way to celebrate life's sweetest moments.
-                    Discover enchanting digital invitations and interactive
-                    greetings, thoughtfully created just for you.
-                </p>
+            <p class="hero-description">
+                Ubah momen berhargamu menjadi pengalaman digital
+                yang indah melalui undangan istimewa dan kartu
+                ucapan interaktif yang dibuat dengan penuh cinta.
+            </p>
 
-                <div class="hero-buttons">
-                    <a href="#invitations" class="primary-button">
-                        Explore Invitations ✧
-                    </a>
+            <div class="hero-buttons">
+                <a href="#invitations" class="primary-button">
+                    Jelajahi Undangan ✧
+                </a>
 
-                    <a href="#greetings" class="secondary-button">
-                        Discover Greetings
-                    </a>
+                <a href="#greetings" class="secondary-button">
+                    Temukan Kartu Ucapan
+                </a>
+            </div>
+
+            <p class="hero-signature">Made with love, just for you</p>
+        </div>
+
+
+        <!-- FAIRYTALE CASTLE -->
+        <div class="fairytale-scene">
+
+            <div class="fairytale-moon"></div>
+
+            <div class="castle">
+
+                <div class="castle-tower castle-tower-left">
+                    <div class="castle-roof"></div>
+                    <div class="castle-body">
+                        <span class="castle-window"></span>
+                    </div>
                 </div>
 
-                <p class="hero-note">
-                    ♡ Made with love, sprinkled with magic ♡
-                </p>
+                <div class="castle-center">
+                    <div class="castle-roof castle-roof-center"></div>
+
+                    <div class="castle-body castle-main-body">
+                        <span class="castle-window window-left"></span>
+                        <span class="castle-window window-right"></span>
+                        <span class="castle-door"></span>
+                    </div>
+                </div>
+
+                <div class="castle-tower castle-tower-right">
+                    <div class="castle-roof"></div>
+                    <div class="castle-body">
+                        <span class="castle-window"></span>
+                    </div>
+                </div>
 
             </div>
 
-            <div class="hero-bottom">
-                <span>SCROLL TO EXPLORE</span>
-                <span class="scroll-line"></span>
-            </div>
+            <div class="castle-ground"></div>
 
-        </section>
+            <!-- INTERACTIVE GATE -->
+            <button
+                type="button"
+                class="castle-gate"
+                id="openCastleGate"
+                aria-label="Buka gerbang istana LUVVORA"
+            >
+                <span class="gate-panel gate-left"></span>
+                <span class="gate-panel gate-right"></span>
+            </button>
 
-        <section class="intro" id="invitations">
+        </div>
 
-            <p class="section-label">A WORLD OF BEAUTIFUL MOMENTS</p>
+        <p class="gate-instruction" id="gateInstruction">
+            CLICK THE GATE TO OPEN A LITTLE MAGIC ✧
+        </p>
+
+        <div class="hero-bottom">
+            <span>GULIR UNTUK MENJELAJAHI</span>
+            <span class="scroll-arrow">↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-padding">
+
+        <div class="section-heading reveal">
+            <p class="section-eyebrow">SELAMAT DATANG DI LUVVORA</p>
 
             <h2>
-                Something Magical<br>
-                Is Waiting for You.
+                Little Moments,<br>
+                <span>Big Magic.</span>
             </h2>
 
             <p>
-                From unforgettable celebrations to heartfelt little surprises,
-                let every special moment have its own magical story.
+                Setiap perayaan memiliki cerita tersendiri.
+                Biarkan kami membantu mengabadikannya
+                melalui sentuhan digital yang istimewa.
             </p>
+        </div>
 
-            <div class="category-grid">
+        <div class="intro-grid">
 
-                <article class="category-card">
-                    <div class="category-icon">💍</div>
-                    <h3>Digital Invitations</h3>
-                    <p>Beautiful interactive invitations for your most special celebrations.</p>
-                    <a href="#contact">Discover More ↗</a>
-                </article>
-
-                <article class="category-card">
-                    <div class="category-icon">💌</div>
-                    <h3>Digital Greetings</h3>
-                    <p>Thoughtful digital surprises that turn simple moments into memories.</p>
-                    <a href="#greetings">Discover More ↗</a>
-                </article>
-
-                <article class="category-card">
-                    <div class="category-icon">🪄</div>
-                    <h3>Custom Creations</h3>
-                    <p>Personalized digital experiences designed around your imagination.</p>
-                    <a href="#contact">Create Yours ↗</a>
-                </article>
-
+            <div class="intro-card reveal">
+                <div class="intro-icon">💌</div>
+                <h3>Undangan Digital</h3>
+                <p>
+                    Undangan digital interaktif dengan desain
+                    indah untuk merayakan berbagai momen spesial.
+                </p>
             </div>
 
-        </section>
+            <div class="intro-card reveal">
+                <div class="intro-icon">🎀</div>
+                <h3>Kartu Ucapan Digital</h3>
+                <p>
+                    Kejutan digital penuh perhatian untuk
+                    membuat orang tersayang merasa istimewa.
+                </p>
+            </div>
 
-        <section class="greetings-section" id="greetings">
+            <div class="intro-card reveal">
+                <div class="intro-icon">✨</div>
+                <h3>Dibuat Khusus Untukmu</h3>
+                <p>
+                    Setiap desain dapat dipersonalisasi dengan
+                    detail yang menjadikannya lebih bermakna.
+                </p>
+            </div>
 
-            <p class="section-label">A LITTLE SOMETHING FOR SOMEONE</p>
+        </div>
+    </section>
 
-            <h2>Send a Little Happiness.</h2>
+
+    <!-- INVITATIONS -->
+    <section class="invitations-section section-padding" id="invitations">
+
+        <div class="section-heading reveal">
+            <p class="section-eyebrow">MAKE IT A DAY TO REMEMBER</p>
+            <h2>Undangan <span>Digital</span></h2>
+            <p>
+                Awal yang indah untuk setiap perayaan
+                yang tak terlupakan.
+            </p>
+        </div>
+
+        <div class="invitation-grid">
+
+            <article class="invitation-card reveal">
+                <div class="invitation-image wedding-image">
+                    <span>👑</span>
+                </div>
+                <div class="invitation-info">
+                    <p class="card-category">CINTA & PERAYAAN</p>
+                    <h3>Wedding</h3>
+                    <p>Awali kisah selamanya dengan undangan penuh keajaiban.</p>
+                    <a href="catalog.html?category=wedding">Jelajahi Desain ✧</a>
+                </div>
+            </article>
+
+            <article class="invitation-card reveal">
+                <div class="invitation-image birthday-image">
+                    <span>🎂</span>
+                </div>
+                <div class="invitation-info">
+                    <p class="card-category">HARI YANG ISTIMEWA</p>
+                    <h3>Birthday</h3>
+                    <p>Jadikan perayaan ulang tahun semakin berkesan.</p>
+                    <a href="catalog.html?category=birthday">Jelajahi Desain ✧</a>
+                </div>
+            </article>
+
+            <article class="invitation-card reveal">
+                <div class="invitation-image graduation-image">
+                    <span>🎓</span>
+                </div>
+                <div class="invitation-info">
+                    <p class="card-category">BABAK BARU KEHIDUPAN</p>
+                    <h3>Graduation</h3>
+                    <p>Rayakan setiap impian dan pencapaian yang membanggakan.</p>
+                    <a href="catalog.html?category=graduation">Jelajahi Desain ✧</a>
+                </div>
+            </article>
+
+            <article class="invitation-card reveal">
+                <div class="invitation-image baby-image">
+                    <span>🧸</span>
+                </div>
+                <div class="invitation-info">
+                    <p class="card-category">KEHADIRAN KECIL PENUH CINTA</p>
+                    <h3>Baby Shower</h3>
+                    <p>Sambut kehadiran buah hati dengan perayaan istimewa.</p>
+                    <a href="catalog.html?category=baby-shower">Jelajahi Desain ✧</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- GREETINGS -->
+    <section class="greetings-section section-padding" id="greetings">
+
+        <div class="section-heading reveal">
+            <p class="section-eyebrow">SEND A LITTLE HAPPINESS</p>
+            <h2>Kartu Ucapan <span>Digital</span></h2>
+            <p>
+                Terkadang, sebuah kejutan kecil dapat
+                memberikan kebahagiaan yang begitu berarti.
+            </p>
+        </div>
+
+        <div class="greeting-grid">
+
+            <article class="greeting-card reveal">
+                <span>🎂</span>
+                <h3>Birthday Surprise</h3>
+                <p>Kejutan ulang tahun manis untuk hari istimewa seseorang.</p>
+                <a href="catalog.html?category=birthday-greeting">Lihat Desain ✧</a>
+            </article>
+
+            <article class="greeting-card reveal">
+                <span>💗</span>
+                <h3>Anniversary</h3>
+                <p>Rayakan kisah cinta yang terus tumbuh bersama waktu.</p>
+                <a href="catalog.html?category=anniversary">Lihat Desain ✧</a>
+            </article>
+
+            <article class="greeting-card reveal">
+                <span>💌</span>
+                <h3>Love Letter</h3>
+                <p>Ubah perasaan menjadi sebuah cerita cinta yang indah.</p>
+                <a href="catalog.html?category=love-letter">Lihat Desain ✧</a>
+            </article>
+
+            <article class="greeting-card reveal">
+                <span>🌷</span>
+                <h3>Friendship Memories</h3>
+                <p>Kenangan manis untuk seseorang yang berarti dalam hidupmu.</p>
+                <a href="catalog.html?category=friendship">Lihat Desain ✧</a>
+            </article>
+
+            <article class="greeting-card reveal">
+                <span>🌟</span>
+                <h3>Congratulations</h3>
+                <p>Rayakan keberhasilan dan pencapaian dengan kejutan istimewa.</p>
+                <a href="catalog.html?category=congratulations">Lihat Desain ✧</a>
+            </article>
+
+            <article class="greeting-card reveal">
+                <span>☀️</span>
+                <h3>Get Well Soon</h3>
+                <p>Kirimkan perhatian, semangat, dan kehangatan untuknya.</p>
+                <a href="catalog.html?category=get-well-soon">Lihat Desain ✧</a>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- OUR CREATIONS -->
+    <section class="creations-section section-padding" id="creations">
+
+        <div class="section-heading reveal">
+            <p class="section-eyebrow">A LITTLE GALLERY OF DREAMS</p>
+            <h2>Koleksi <span>Kreasi Kami</span></h2>
+            <p>
+                Jelajahi kumpulan desain yang dibuat dengan
+                penuh cinta dan imajinasi.
+            </p>
+        </div>
+
+        <div class="creation-grid">
+
+            <div class="creation-item reveal">
+                <div class="creation-placeholder">🏰</div>
+                <p>Royal Wedding</p>
+            </div>
+
+            <div class="creation-item reveal">
+                <div class="creation-placeholder">🦋</div>
+                <p>Dreamy Birthday</p>
+            </div>
+
+            <div class="creation-item reveal">
+                <div class="creation-placeholder">🌸</div>
+                <p>Sweet Memories</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRICING -->
+    <section class="pricing-section section-padding" id="pricing">
+
+        <div class="section-heading reveal">
+            <p class="section-eyebrow">A LITTLE MAGIC FOR EVERY BUDGET</p>
+            <h2>Pilih Pengalaman <span>Istimewamu</span></h2>
+            <p>
+                Temukan pilihan layanan yang sesuai
+                dengan kebutuhan dan momen spesialmu.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <article class="pricing-card reveal">
+                <p class="pricing-label">AWAL YANG INDAH</p>
+                <h3>Basic</h3>
+                <div class="pricing-price">Rp59.000</div>
+                <p>Desain siap pakai yang indah dan mudah dipersonalisasi.</p>
+                <ul>
+                    <li>Desain siap pakai</li>
+                    <li>Personalisasi teks</li>
+                    <li>Animasi pembuka sederhana</li>
+                    <li>Pilihan musik latar</li>
+                    <li>1 kali revisi</li>
+                </ul>
+                <a href="#contact" class="pricing-button">Pilih Basic</a>
+            </article>
+
+            <article class="pricing-card pricing-featured reveal">
+                <div class="popular-label">PALING DISUKAI ✦</div>
+                <p class="pricing-label">LEBIH BANYAK KEAJAIBAN</p>
+                <h3>Premium</h3>
+                <div class="pricing-price">Rp89.000</div>
+                <p>Lebih banyak detail, interaksi, dan sentuhan istimewa.</p>
+                <ul>
+                    <li>Desain premium siap pakai</li>
+                    <li>Personalisasi teks dan foto</li>
+                    <li>Animasi interaktif</li>
+                    <li>Galeri foto dan transisi</li>
+                    <li>2 kali revisi</li>
+                </ul>
+                <a href="#contact" class="pricing-button">Pilih Premium</a>
+            </article>
+
+            <article class="pricing-card reveal">
+                <p class="pricing-label">DUNIA KECIL MILIKMU</p>
+                <h3>Exclusive</h3>
+                <div class="pricing-price">Rp149.000<span>+</span></div>
+                <p>Desain istimewa yang dibuat berdasarkan idemu.</p>
+                <ul>
+                    <li>Konsep desain khusus</li>
+                    <li>Pengalaman yang dipersonalisasi</li>
+                    <li>Animasi istimewa</li>
+                    <li>Interaksi khusus</li>
+                    <li>Revisi sesuai kesepakatan</li>
+                </ul>
+                <a href="#contact" class="pricing-button">Pilih Exclusive</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section section-padding" id="contact">
+
+        <div class="contact-content reveal">
+            <p class="section-eyebrow">LET'S MAKE SOMETHING MAGICAL</p>
+
+            <h2>Ceritamu,<br><span>Keajaiban Kami.</span></h2>
 
             <p>
-                Because sometimes, a little surprise can mean everything.
+                Punya ide untuk momen spesialmu?
+                Mari wujudkan menjadi pengalaman digital
+                yang indah dan penuh kenangan.
             </p>
 
-        </section>
+            <!-- GANTI NOMOR WHATSAPP DENGAN NOMOR BISNIS LUVVORA -->
+            <a
+                href="https://wa.me/"
+                class="primary-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Hubungi Kami melalui WhatsApp ✧
+            </a>
 
-        <section class="portfolio-section" id="portfolio">
-            <p class="section-label">OUR LITTLE CREATIONS</p>
-            <h2>Made to Be Remembered.</h2>
-            <p>Every design tells a story. Yours could be next.</p>
-        </section>
+        </div>
 
-        <section class="pricing-section" id="pricing">
-            <p class="section-label">A LITTLE MAGIC FOR EVERY BUDGET</p>
-            <h2>Beautiful Moments, Made Accessible.</h2>
-            <p>Discover a design that feels just right for your special moment.</p>
-        </section>
+    </section>
 
-        <section class="contact-section" id="contact">
-            <p class="section-label">LET'S MAKE SOMETHING BEAUTIFUL</p>
-            <h2>Your Story Deserves a Little Magic.</h2>
-            <p>Let's create something unforgettable together.</p>
-        </section>
 
-    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="footer-logo">LUVVORA<span>✦</span></a>
 
-    <footer>
-        <a href="#home" class="logo">LUVVORA<span>✦</span></a>
-        <p>A Little World of Magic ♡</p>
-        <small>© 2026 LUVVORA. Made with love.</small>
+        <p>A Little World of Magic</p>
+
+        <div class="footer-links">
+            <a href="#invitations">Undangan</a>
+            <a href="#greetings">Kartu Ucapan</a>
+            <a href="#creations">Koleksi</a>
+            <a href="#contact">Kontak</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="year"></span> LUVVORA. Made with love ✧
+        </p>
     </footer>
+
 
     <script src="script.js"></script>
 

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#57445f">
+    <title>Cinderella Royal | LUVVORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #947ca9;
+            --deep-purple: #57445f;
+            --lavender: #f0e8f3;
+            --gold: #c5a36c;
+            --cream: #fffaf3;
+            --text: #57445f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #faf5fc;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* COVER ISTANA */
+
+        .royal-hero {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #55416e;
+            line-height: 0;
+        }
+
+        .castle-background {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .castle-open-button {
+            position: absolute;
+            left: 50%;
+            top: 78%;
+            transform: translate(-50%, -50%);
+            width: 27%;
+            height: 9%;
+            border: 0;
+            border-radius: 50px;
+            background: transparent;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .castle-open-button:hover {
+            background: rgba(255,255,255,.13);
+            box-shadow: 0 0 25px rgba(255,230,180,.6);
+        }
+
+        #royalCover {
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #royalCover.cover-opened {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        /* TOMBOL UMUM */
+
+        .royal-button {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: white;
+            padding: 13px 30px;
+            border-radius: 40px;
+            margin-top: 25px;
+            background: var(--deep-purple);
+            cursor: pointer;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .royal-button:hover {
+            background: var(--gold);
+            color: var(--deep-purple);
+            transform: translateY(-3px);
+        }
+
+        /* AMPLOP INTERAKTIF */
+
+        .envelope-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 70px 20px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #fffaff, #e9dced 65%, #d5c4df);
+        }
+
+        .envelope-screen.show {
+            display: flex;
+            animation: appear 1s ease both;
+        }
+
+        .envelope-container {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .envelope-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            color: var(--purple);
+            margin-bottom: 40px;
+        }
+
+        .envelope {
+            position: relative;
+            width: min(340px, 85vw);
+            height: 220px;
+            margin: auto;
+            background: #bba3ca;
+            border-radius: 5px;
+            box-shadow: 0 20px 45px rgba(70,45,80,.2);
+            perspective: 900px;
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,#d6c3df,#9e84b2);
+            border-radius: 5px;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            width: 88%;
+            height: 85%;
+            left: 6%;
+            top: 5%;
+            padding: 18px 8px;
+            background: var(--cream);
+            color: #80658d;
+            transition: transform 1s ease;
+            z-index: 2;
+        }
+
+        .envelope-letter h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+        }
+
+        .envelope-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(145deg,#cbb5d8,#a58bb8);
+            clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: #e5d7eb;
+            clip-path: polygon(0 0,100% 0,50% 58%);
+            transform-origin: top;
+            transition: transform .8s ease;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 53%;
+            transform: translate(-50%,-50%);
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--gold);
+            color: white;
+            font-size: 20px;
+            transition: opacity .4s ease;
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.opened .envelope-seal {
+            opacity: 0;
+        }
+
+        .envelope.opened .envelope-letter {
+            transform: translateY(-125px);
+            z-index: 6;
+        }
+
+        .envelope-instruction {
+            margin-top: 35px;
+            color: #80658d;
+            font-size: 13px;
+        }
+
+        /* KONTEN UNDANGAN */
+
+        #invitationContent {
+            display: none;
+        }
+
+        #invitationContent.visible {
+            display: block;
+            animation: appear 1.5s ease both;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .royal-section {
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .royal-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 5vw, 45px);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .royal-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: #a184ad;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* KARTU MEMPELAI */
+
+        .royal-card {
+            max-width: 650px;
+            margin: 35px auto 0;
+            padding: 65px 30px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            outline: 1px solid #e8d8b5;
+            outline-offset: -9px;
+            background: radial-gradient(circle at top,#fff 0%,#fcf7ff 70%);
+            border-radius: 220px 220px 25px 25px;
+            box-shadow: 0 15px 45px rgba(90,65,100,.10),
+                        inset 0 0 35px rgba(197,163,108,.10);
+        }
+
+        .royal-card::before,
+        .royal-card::after {
+            content: "✿";
+            position: absolute;
+            color: var(--gold);
+            font-size: 32px;
+            opacity: .65;
+        }
+
+        .royal-card::before {
+            top: 20px;
+            left: 25px;
+        }
+
+        .royal-card::after {
+            bottom: 20px;
+            right: 25px;
+        }
+
+        .royal-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(45px, 8vw, 65px);
+            color: var(--purple);
+            margin: 25px 0;
+        }
+
+        .gold-divider {
+            width: 90px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        /* COUNTDOWN */
+
+        .countdown-section {
+            background: linear-gradient(135deg,#f0e8f3,#e7d9ec);
+        }
+
+        .royal-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 35px auto 0;
+        }
+
+        .count-box {
+            background: rgba(255,255,255,.85);
+            border: 1px solid #d8c3dd;
+            border-radius: 18px;
+            padding: 20px 15px;
+            min-width: 100px;
+            box-shadow: 0 8px 25px rgba(90,65,100,.08);
+        }
+
+        .count-box strong {
+            display: block;
+            font-size: 35px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--deep-purple);
+        }
+
+        .count-box span {
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        #countdownMessage {
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        /* GALERI */
+
+        .royal-gallery {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 18px;
+            max-width: 750px;
+            margin: 35px auto;
+        }
+
+        .gallery-item {
+            border: 4px solid white;
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 12px 30px rgba(90,65,100,.13);
+            cursor: zoom-in;
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(30,20,38,.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 60px;
+        }
+
+        .lightbox.show {
+            display: flex;
+            animation: appear .3s ease;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 4px solid white;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0,0,0,.3);
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            border: 0;
+            background: rgba(255,255,255,.15);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 25px;
+            transition: .3s;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: var(--gold);
+            color: var(--deep-purple);
+        }
+
+        .lightbox-close {
+            top: 20px;
+            right: 25px;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+            top: 50%;
+        }
+
+        .lightbox-next {
+            right: 20px;
+            top: 50%;
+        }
+
+        /* DETAIL ACARA */
+
+        .event-grid {
+            max-width: 900px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 22px;
+        }
+
+        .event-card {
+            padding: 38px 25px;
+            background: linear-gradient(145deg,#fff,#fcf7ff);
+            border: 1px solid #d9c49d;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(90,65,100,.08);
+        }
+
+        .event-icon {
+            font-size: 30px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .event-card h3 {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .event-card p {
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .event-address {
+            max-width: 650px;
+            margin: 25px auto 0;
+            padding: 30px 20px;
+            background: rgba(255,255,255,.65);
+            border-radius: 18px;
+        }
+
+        /* RSVP */
+
+        .royal-form {
+            max-width: 480px;
+            margin: 30px auto;
+            display: grid;
+            gap: 12px;
+            text-align: left;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #e5d7eb;
+            box-shadow: 0 12px 35px rgba(90,65,100,.08);
+        }
+
+        .royal-form label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .royal-form input,
+        .royal-form select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dfd0e3;
+            border-radius: 10px;
+            background: white;
+            color: var(--text);
+            outline: none;
+        }
+
+        .royal-form input:focus,
+        .royal-form select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(148,124,169,.12);
+        }
+
+        .royal-form .royal-button {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .rsvp-note {
+            max-width: 450px;
+            margin: auto;
+            font-size: 11px;
+            line-height: 1.8;
+            opacity: .7;
+        }
+
+        /* NAVIGASI BAWAH */
+
+        .royal-navigation {
+            position: sticky;
+            bottom: 0;
+            z-index: 80;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            background: rgba(255,250,243,.94);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid #e5d7eb;
+        }
+
+        .royal-navigation a {
+            text-decoration: none;
+            color: var(--deep-purple);
+            font-size: 11px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            transition: .3s;
+        }
+
+        .royal-navigation a:hover {
+            background: #e9dced;
+        }
+
+        /* MUSIK */
+
+        .music-button {
+            position: fixed;
+            right: 20px;
+            bottom: 75px;
+            z-index: 100;
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            padding: 12px 20px;
+            background: var(--deep-purple);
+            color: white;
+            font-size: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.15);
+            transition: .3s;
+        }
+
+        .music-button:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .royal-footer {
+            background: var(--deep-purple);
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .royal-footer .royal-script {
+            color: #ead5a4;
+        }
+
+        .royal-footer p {
+            font-size: 12px;
+            margin: 8px;
+        }
+
+        .royal-footer a {
+            display: inline-block;
+            margin-top: 15px;
+            color: white;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE HP */
+
+        @media(max-width: 600px) {
+            .castle-open-button {
+                width: 38%;
+                height: 9%;
+                top: 78%;
+            }
+
+            .royal-section {
+                padding: 65px 18px;
+            }
+
+            .royal-script {
+                font-size: 35px;
+            }
+
+            .royal-card {
+                padding: 55px 20px;
+                border-radius: 150px 150px 20px 20px;
+            }
+
+            .royal-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .gallery-item img {
+                height: 300px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .count-box {
+                min-width: 75px;
+                padding: 15px 10px;
+            }
+
+            .count-box strong {
+                font-size: 29px;
+            }
+
+            .royal-form {
+                padding: 25px 20px;
+            }
+
+            .royal-navigation {
+                gap: 2px;
+            }
+
+            .royal-navigation a {
+                font-size: 10px;
+                padding: 8px;
+            }
+
+            .music-button {
+                right: 12px;
+                bottom: 65px;
+                padding: 10px 14px;
+            }
+
+            .lightbox {
+                padding: 50px 10px;
+            }
+
+            .lightbox img {
+                max-width: 100%;
+                max-height: 75vh;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER ISTANA -->
+    <section class="royal-hero" id="royalCover">
+        <img
+            src="assets/cinderella-castle.png"
+            alt="Istana Cinderella Royal dengan gerbang emas dan langit berbintang"
+            class="castle-background"
+        >
+
+        <button
+            class="castle-open-button"
+            id="openInvitation"
+            aria-label="Buka undangan Cinderella Royal">
+        </button>
+    </section>
+
+    <!-- AMPLOP -->
+    <section id="envelopeScreen" class="envelope-screen">
+        <div class="envelope-container">
+            <p class="envelope-caption">A Special Invitation For You</p>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <span>✧</span>
+                    <h2>You're Invited</h2>
+                    <p>With Love,</p>
+                    <p class="envelope-names">Aurelia & Alexander</p>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">♥</div>
+            </div>
+
+            <p class="envelope-instruction" id="envelopeInstruction">
+                ✧ Sentuh tombol untuk membuka surat ✧
+            </p>
+
+            <button id="openEnvelope" class="royal-button">
+                Buka Surat Cinta
+            </button>
+        </div>
+    </section>
+
+    <!-- ISI UNDANGAN -->
+    <main id="invitationContent">
+
+        <!-- MEMPELAI -->
+        <section class="royal-section" id="couple">
+            <p class="royal-script">The Beginning of Forever</p>
+            <h2>Undangan Pernikahan</h2>
+
+            <p class="section-description">
+                Dengan memohon rahmat dan berkah Tuhan Yang Maha Esa,
+                kami bermaksud mengundang Anda untuk menghadiri
+                pernikahan kami.
+            </p>
+
+            <div class="royal-card">
+                <p>THE BRIDE</p>
+                <div class="royal-names">Aurelia</div>
+                <p>Putri dari Bapak dan Ibu [Nama Orang Tua]</p>
+
+                <p style="font-size:30px;margin:20px">&</p>
+
+                <p>THE GROOM</p>
+                <div class="royal-names">Alexander</div>
+                <p>Putra dari Bapak dan Ibu [Nama Orang Tua]</p>
+
+                <div class="gold-divider"></div>
+                <p>Two souls, one beautiful journey.</p>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section class="royal-section countdown-section" id="countdown">
+            <p class="royal-script">Save Our Date</p>
+            <h2>Menuju Hari Bahagia</h2>
+            <p>20 Desember 2027</p>
+
+            <div class="royal-countdown">
+                <div class="count-box">
+                    <strong id="days">0</strong>
+                    <span>HARI</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="hours">0</strong>
+                    <span>JAM</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="minutes">0</strong>
+                    <span>MENIT</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="seconds">0</strong>
+                    <span>DETIK</span>
+                </div>
+            </div>
+
+            <p id="countdownMessage">
+                ✧ Kami menantikan hari istimewa ini bersama Anda ✧
+            </p>
+        </section>
+
+        <!-- GALERI -->
+        <section class="royal-section" id="gallery">
+            <p class="royal-script">Our Special Moments</p>
+            <h2>Galeri Kenangan</h2>
+            <p class="section-description">
+                Setiap foto menyimpan cerita indah perjalanan cinta kami.
+                Sentuh foto untuk melihatnya lebih dekat.
+            </p>
+
+            <div class="royal-gallery">
+                <button class="gallery-item" type="button" data-index="0" aria-label="Lihat foto pertama">
+                    <img src="assets/wedding-1.jpeg" alt="Foto kenangan pernikahan pertama">
+                </button>
+
+                <button class="gallery-item" type="button" data-index="1" aria-label="Lihat foto kedua">
+                    <img src="assets/wedding-2.jpeg" alt="Foto kenangan pernikahan kedua">
+                </button>
+
+                <button class="gallery-item" type="button" data-index="2" aria-label="Lihat foto ketiga">
+                    <img src="assets/wedding-3.jpeg" alt="Foto kenangan pernikahan ketiga">
+                </button>
+
+                <button class="gallery-item" type="button" data-index="3" aria-label="Lihat foto keempat">
+                    <img src="assets/wedding-4.jpeg" alt="Foto kenangan pernikahan keempat">
+                </button>
+            </div>
+
+            <p class="royal-script">Every love story is beautiful.</p>
+        </section>
+
+        <!-- DETAIL ACARA -->
+        <section class="royal-section countdown-section" id="event">
+            <p class="royal-script">Join Our Celebration</p>
+            <h2>Detail Acara</h2>
+
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-icon">✧</div>
+                    <h3>Akad Nikah</h3>
+                    <p>Senin, 20 Desember 2027</p>
+                    <p>09.00 WIB – Selesai</p>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon">❀</div>
+                    <h3>Resepsi</h3>
+                    <p>Senin, 20 Desember 2027</p>
+                    <p>11.00 WIB – Selesai</p>
+                </div>
+            </div>
+
+            <div class="event-address">
+                <div class="event-icon">⌖</div>
+                <h3>Lokasi Acara</h3>
+                <p>[Nama Gedung / Tempat Acara]</p>
+                <p>[Alamat Lengkap Acara]</p>
+
+                <a
+                    class="royal-button"
+                    href="https://maps.google.com"
+                    target="_blank"
+                    rel="noopener">
+                    Lihat Lokasi
+                </a>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="royal-section" id="rsvp">
+            <p class="royal-script">Kindly Reply</p>
+            <h2>Konfirmasi Kehadiran</h2>
+
+            <p class="section-description">
+                Kehadiran dan doa restu Anda merupakan kebahagiaan
+                bagi kami. Mohon konfirmasikan kehadiran Anda.
+            </p>
+
+            <form class="royal-form" id="rsvpForm">
+                <label for="guestName">Nama Anda</label>
+                <input
+                    type="text"
+                    id="guestName"
+                    placeholder="Masukkan nama lengkap"
+                    maxlength="80"
+                    required>
+
+                <label for="guestStatus">Konfirmasi Kehadiran</label>
+                <select id="guestStatus" required>
+                    <option value="">Pilih konfirmasi</option>
+                    <option value="Hadir">Dengan senang hati hadir</option>
+                    <option value="Tidak hadir">Mohon maaf, belum bisa hadir</option>
+                </select>
+
+                <button class="royal-button" type="submit">
+                    Kirim Konfirmasi ✧
+                </button>
+            </form>
+
+            <p class="rsvp-note">
+                Setelah menekan tombol, Anda akan diarahkan ke WhatsApp
+                untuk mengirimkan konfirmasi kehadiran.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- NAVIGASI -->
+    <nav class="royal-navigation" id="royalNavigation" style="display:none">
+        <a href="#couple">Mempelai</a>
+        <a href="#countdown">Tanggal</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#event">Acara</a>
+        <a href="#rsvp">RSVP</a>
+    </nav>
+
+    <!-- LIGHTBOX GALERI -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Galeri foto">
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">‹</button>
+
+        <img id="lightboxImage" src="" alt="Foto galeri">
+
+        <button class="lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">›</button>
+    </div>
+
+    <!-- MUSIK -->
+    <button id="musicButton" class="music-button" aria-label="Putar musik">
+        ♫ Putar Musik
+    </button>
+
+    <audio id="royalMusic" loop preload="none">
+        <source src="assets/cinderella-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FOOTER -->
+    <footer class="royal-footer">
+        <p class="royal-script">A Little World of Magic</p>
+        <p>Made with love by LUVVORA ✧</p>
+        <a href="index.html">Kembali ke LUVVORA</a>
+    </footer>
+
+    <script>
+        // =====================================
+        // ELEMEN UTAMA
+        // =====================================
+
+        const openButton = document.getElementById("openInvitation");
+        const envelopeScreen = document.getElementById("envelopeScreen");
+        const envelope = document.getElementById("envelope");
+        const openEnvelope = document.getElementById("openEnvelope");
+        const invitationContent = document.getElementById("invitationContent");
+        const navigation = document.getElementById("royalNavigation");
+
+        // =====================================
+        // PEMBUKAAN COVER ISTANA
+        // =====================================
+
+        openButton.addEventListener("click", function() {
+            if (openButton.disabled) return;
+
+            openButton.disabled = true;
+
+            document.getElementById("royalCover")
+                .classList.add("cover-opened");
+
+            setTimeout(function() {
+                envelopeScreen.classList.add("show");
+
+                envelopeScreen.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }, 700);
+        });
+
+        // =====================================
+        // ANIMASI AMPLOP
+        // =====================================
+
+        openEnvelope.addEventListener("click", function() {
+            if (envelope.classList.contains("opened")) return;
+
+            envelope.classList.add("opened");
+            openEnvelope.disabled = true;
+            openEnvelope.textContent = "Surat Berhasil Dibuka ✧";
+
+            document.getElementById("envelopeInstruction").textContent =
+                "Dengan penuh cinta, hari istimewa kami menanti Anda.";
+
+            setTimeout(function() {
+                envelopeScreen.style.display = "none";
+
+                invitationContent.classList.add("visible");
+                navigation.style.display = "flex";
+
+                invitationContent.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }, 1800);
+        });
+
+        // =====================================
+        // COUNTDOWN
+        // =====================================
+
+        // Ubah tanggal ini sesuai tanggal acara pelanggan.
+        const weddingDate = new Date("December 20, 2027 09:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const ids = ["days", "hours", "minutes", "seconds"];
+
+            if (distance <= 0) {
+                ids.forEach(function(id) {
+                    document.getElementById(id).textContent = "0";
+                });
+
+                document.getElementById("countdownMessage").textContent =
+                    "Hari istimewa telah tiba. Selamat merayakan cinta! ✧";
+
+                return;
+            }
+
+            document.getElementById("days").textContent =
+                Math.floor(distance / (1000 * 60 * 60 * 24));
+
+            document.getElementById("hours").textContent =
+                Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+            document.getElementById("minutes").textContent =
+                Math.floor((distance / (1000 * 60)) % 60);
+
+            document.getElementById("seconds").textContent =
+                Math.floor((distance / 1000) % 60);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // =====================================
+        // GALERI FOTO DAN LIGHTBOX
+        // =====================================
+
+        const galleryImages = Array.from(
+            document.querySelectorAll(".gallery-item img")
+        );
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        let currentImageIndex = 0;
+
+        function showGalleryImage(index) {
+            currentImageIndex =
+                (index + galleryImages.length) % galleryImages.length;
+
+            const selectedImage = galleryImages[currentImageIndex];
+
+            lightboxImage.src = selectedImage.src;
+            lightboxImage.alt = selectedImage.alt;
+        }
+
+        function openLightbox(index) {
+            showGalleryImage(index);
+            lightbox.classList.add("show");
+            document.body.style.overflow = "hidden";
+            lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        galleryImages.forEach(function(image, index) {
+            image.closest(".gallery-item").addEventListener("click", function() {
+                openLightbox(index);
+            });
+        });
+
+        document.getElementById("lightboxPrev").addEventListener("click", function() {
+            showGalleryImage(currentImageIndex - 1);
+        });
+
+        document.getElementById("lightboxNext").addEventListener("click", function() {
+            showGalleryImage(currentImageIndex + 1);
+        });
+
+        lightboxClose.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (!lightbox.classList.contains("show")) return;
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+
+            if (event.key === "ArrowRight") {
+                showGalleryImage(currentImageIndex + 1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                showGalleryImage(currentImageIndex - 1);
+            }
+        });
+
+        // =====================================
+        // MUSIK PUTAR / JEDA
+        // =====================================
+
+        const music = document.getElementById("royalMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        musicButton.addEventListener("click", async function() {
+            if (music.paused) {
+                try {
+                    await music.play();
+                    musicButton.textContent = "♫ Jeda Musik";
+                } catch (error) {
+                    musicButton.textContent = "Musik tidak tersedia";
+
+                    setTimeout(function() {
+                        musicButton.textContent = "♫ Putar Musik";
+                    }, 2000);
+                }
+            } else {
+                music.pause();
+                musicButton.textContent = "♫ Putar Musik";
+            }
+        });
+
+        music.addEventListener("ended", function() {
+            musicButton.textContent = "♫ Putar Musik";
+        });
+
+        // =====================================
+        // RSVP WHATSAPP
+        // =====================================
+
+        document.getElementById("rsvpForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("guestName").value.trim();
+            const status = document.getElementById("guestStatus").value;
+
+            if (!name || !status) {
+                alert("Mohon lengkapi nama dan konfirmasi kehadiran.");
+                return;
+            }
+
+            const message =
+                `Halo, saya ${name}.\nKonfirmasi kehadiran: ${status}.\nTerima kasih.`;
+
+            // GANTI NOMOR INI DENGAN NOMOR WHATSAPP PEMILIK ACARA.
+            const whatsappNumber = "6281234567890";
+
+            const whatsappURL =
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+            window.open(whatsappURL, "_blank", "noopener");
+        });
+
+        // =====================================
+        // NAVIGASI HALUS
+        // =====================================
+
+        document.querySelectorAll(".royal-navigation a").forEach(function(link) {
+            link.addEventListener("click", function(event) {
+                const target = document.querySelector(link.getAttribute("href"));
+
+                if (target) {
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

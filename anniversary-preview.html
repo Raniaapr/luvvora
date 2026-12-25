@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story | LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fff9f4;
+    --pink: #f2d9df;
+    --rose: #c98fa4;
+    --deep: #936d82;
+    --lavender: #e9e0ee;
+    --gold: #c4a36a;
+    --text: #735e6d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, #fff 0, transparent 25%),
+        radial-gradient(circle at 85% 75%, #fff 0, transparent 25%),
+        linear-gradient(145deg, #fff1f3, #f0e8f2, #fff5e9);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.brand {
+    letter-spacing: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 400;
+    line-height: .9;
+    color: var(--deep);
+}
+
+.script {
+    font-family: 'Allura', cursive;
+    font-size: clamp(38px, 7vw, 57px);
+    color: #c68da7;
+    margin-top: 18px;
+}
+
+.hero-desc {
+    max-width: 430px;
+    margin: 22px auto 30px;
+    font-size: 12px;
+    line-height: 2;
+    color: #927b8d;
+}
+
+.hero-heart {
+    font-size: 38px;
+    color: #c98fa4;
+    margin: 25px 0;
+    animation: heartbeat 2s infinite;
+}
+
+.primary-btn {
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(120deg, #cf9bb0, #9c83a8);
+    color: white;
+    padding: 14px 29px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px #a9819c44;
+    transition: .3s;
+}
+
+.primary-btn:hover { transform: translateY(-4px); }
+
+.floating {
+    position: absolute;
+    color: #c99bb5;
+    animation: float 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.f1 { top: 12%; left: 12%; font-size: 32px; }
+.f2 { top: 20%; right: 13%; font-size: 25px; animation-delay: 1s; }
+.f3 { bottom: 14%; left: 15%; font-size: 26px; animation-delay: 2s; }
+.f4 { bottom: 18%; right: 12%; font-size: 34px; animation-delay: .5s; }
+
+.section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 58px);
+    color: var(--deep);
+    font-weight: 400;
+}
+
+.section-desc {
+    font-size: 12px;
+    line-height: 2;
+    color: #927b8d;
+    max-width: 480px;
+    margin: 15px auto 38px;
+}
+
+.story-section {
+    background: #fffdfb;
+}
+
+.story-grid {
+    max-width: 850px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.story-card {
+    padding: 32px 24px;
+    background: linear-gradient(145deg, #fff, #f8edf1);
+    border: 1px solid #efdae2;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #a77d8b12;
+}
+
+.story-number {
+    font-family: 'Cormorant Garamond', serif;
+    color: #c38ba4;
+    font-size: 42px;
+}
+
+.story-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: var(--deep);
+    margin: 10px 0;
+}
+
+.story-card p {
+    font-size: 11px;
+    line-height: 2;
+    color: #907b8c;
+}
+
+.gallery-section {
+    background: linear-gradient(145deg, #f6eaf0, #fffaf5);
+}
+
+.gallery {
+    max-width: 850px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.photo {
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(145deg, #f2d6e1, #d9c9e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #98758f;
+    border: 7px solid white;
+    box-shadow: 0 8px 20px #98758f20;
+}
+
+.photo:nth-child(2) { background: linear-gradient(145deg, #ead8e9, #f7e1dc); }
+.photo:nth-child(3) { background: linear-gradient(145deg, #f7e3d7, #e8cfdd); }
+
+.photo span { font-size: 35px; }
+.photo small { font-size: 10px; margin-top: 10px; }
+
+.gallery-note {
+    font-size: 10px;
+    color: #987d90;
+}
+
+.letter-section {
+    background: #fffaf5;
+}
+
+.letter {
+    max-width: 650px;
+    margin: 40px auto 0;
+    background: white;
+    border: 1px solid #ead8df;
+    border-radius: 18px;
+    padding: 45px 35px;
+    box-shadow: 0 12px 35px #a77d8b14;
+}
+
+.letter-icon { font-size: 38px; margin-bottom: 20px; }
+
+.letter h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
+    color: var(--deep);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.letter p {
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 15px;
+    color: #806e7d;
+}
+
+.letter-sign {
+    font-family: 'Allura', cursive;
+    font-size: 38px;
+    color: #c58aa4;
+    margin-top: 20px;
+}
+
+.surprise-section {
+    background: linear-gradient(140deg, #f0e6f0, #fff2ec);
+}
+
+.gift {
+    width: 130px;
+    height: 100px;
+    position: relative;
+    margin: 45px auto 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift:hover { transform: translateY(-7px); }
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 130px;
+    height: 75px;
+    border-radius: 5px;
+    background: #cf9bb0;
+}
+
+.gift-body::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 75px;
+    left: 55px;
+    background: #f7e4bd;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 7px;
+    left: -7px;
+    width: 144px;
+    height: 24px;
+    background: #aa7d9b;
+    border-radius: 5px;
+    z-index: 2;
+    transition: .6s;
+}
+
+.gift-lid::after {
+    content: "♡";
+    position: absolute;
+    top: -32px;
+    left: 56px;
+    font-size: 35px;
+    color: #f7e4bd;
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-60px) rotate(-10deg);
+}
+
+.secret {
+    display: none;
+    max-width: 480px;
+    margin: 25px auto 0;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #ead8df;
+    font-size: 12px;
+    line-height: 2.1;
+    animation: fadeIn .8s;
+}
+
+.secret.show { display: block; }
+
+.countdown-section {
+    background: #fffdfb;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px auto;
+}
+
+.time-box {
+    width: 85px;
+    padding: 20px 10px;
+    border-radius: 12px;
+    background: #f6e9ef;
+    color: #9a718a;
+}
+
+.time-box strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.time-box span {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #8c718c;
+    color: white;
+}
+
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    font-weight: 400;
+}
+
+footer p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    color: #f2e5ed;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 22px;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    border-bottom: 1px solid #fff8;
+    padding-bottom: 5px;
+}
+
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #a58aaf;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 5px 15px #7c648855;
+}
+
+.confetti {
+    position: fixed;
+    z-index: 50;
+    top: -20px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-17px) rotate(12deg); }
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+@media(max-width: 600px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .gallery { gap: 8px; }
+    .photo { border-width: 4px; }
+    .letter { padding: 32px 22px; }
+    .section { padding: 70px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<section class="hero">
+
+    <span class="floating f1">✧</span>
+    <span class="floating f2">♡</span>
+    <span class="floating f3">✦</span>
+    <span class="floating f4">❀</span>
+
+    <div class="hero-content">
+
+        <div class="brand">LUVVORA</div>
+
+        <p class="eyebrow">A Celebration of Love</p>
+
+        <h1>Our Little<br>Story</h1>
+
+        <div class="script">Another year of us</div>
+
+        <div class="hero-heart">♡</div>
+
+        <p class="hero-desc">
+            Setiap cerita memiliki awal, setiap perjalanan
+            memiliki kenangan. Dan cerita kita adalah
+            salah satu hal terindah yang pernah ada.
+        </p>
+
+        <button class="primary-btn" id="startBtn">
+            OPEN OUR STORY ✧
+        </button>
+
+    </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section countdown-section">
+
+    <p class="label">A Beautiful Journey</p>
+
+    <h2 class="section-title">Every Moment With You</h2>
+
+    <p class="section-desc">
+        Waktu terus berjalan, tetapi setiap kenangan
+        bersamamu akan selalu menjadi bagian terindah.
+    </p>
+
+    <div class="countdown" id="countdown">
+
+        <div class="time-box">
+            <strong id="days">000</strong>
+            <span>DAYS</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+        </div>
+
+    </div>
+
+    <p class="gallery-note">
+        Our special date: 20 December 2024
+    </p>
+
+</section>
+
+<!-- STORY -->
+<section class="section story-section">
+
+    <p class="label">Our Memories</p>
+
+    <h2 class="section-title">Little Moments, Big Memories</h2>
+
+    <p class="section-desc">
+        Bukan hanya tentang momen besar,
+        tetapi juga hal-hal kecil yang membuat perjalanan
+        ini begitu berarti.
+    </p>
+
+    <div class="story-grid">
+
+        <article class="story-card">
+            <div class="story-number">01</div>
+            <h3>The Beginning</h3>
+            <p>
+                Semua berawal dari pertemuan sederhana
+                yang perlahan berubah menjadi cerita
+                yang begitu istimewa.
+            </p>
+        </article>
+
+        <article class="story-card">
+            <div class="story-number">02</div>
+            <h3>Beautiful Memories</h3>
+            <p>
+                Dari tawa, cerita panjang, hingga momen
+                kecil yang selalu berhasil membuat
+                hari terasa lebih indah.
+            </p>
+        </article>
+
+        <article class="story-card">
+            <div class="story-number">03</div>
+            <h3>Through Every Season</h3>
+            <p>
+                Kita belajar, tumbuh, dan melewati
+                berbagai cerita bersama dengan
+                saling memahami.
+            </p>
+        </article>
+
+        <article class="story-card">
+            <div class="story-number">04</div>
+            <h3>Forever & Always</h3>
+            <p>
+                Semoga masih banyak halaman indah
+                yang bisa kita tulis bersama
+                di masa depan.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section">
+
+    <p class="label">Our Little Gallery</p>
+
+    <h2 class="section-title">Captured Moments</h2>
+
+    <p class="section-desc">
+        Beberapa ruang kecil untuk menyimpan
+        kenangan yang tidak ingin dilupakan.
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <span>♡</span>
+            <small>Our First Memory</small>
+        </div>
+
+        <div class="photo">
+            <span>✧</span>
+            <small>Favorite Moment</small>
+        </div>
+
+        <div class="photo">
+            <span>❀</span>
+            <small>Forever Together</small>
+        </div>
+
+    </div>
+
+    <p class="gallery-note">
+        ✧ Area foto contoh — dapat diganti dengan foto pasangan.
+    </p>
+
+</section>
+
+<!-- LETTER -->
+<section class="section letter-section">
+
+    <p class="label">A Letter From The Heart</p>
+
+    <h2 class="section-title">To My Favorite Person</h2>
+
+    <div class="letter">
+
+        <div class="letter-icon">💌</div>
+
+        <h3>Dear You,</h3>
+
+        <p>
+            Terima kasih sudah menjadi bagian dari cerita
+            yang begitu indah ini. Terima kasih untuk
+            setiap tawa, perhatian, kesabaran, dan
+            hal-hal sederhana yang selalu berarti.
+        </p>
+
+        <p>
+            Kita mungkin tidak selalu memiliki hari
+            yang sempurna, tetapi aku bersyukur
+            karena bisa menjalani begitu banyak
+            cerita bersamamu.
+        </p>
+
+        <p>
+            Semoga perjalanan kita terus dipenuhi
+            kebahagiaan, pengertian, dan cinta
+            yang semakin tumbuh dari waktu ke waktu.
+        </p>
+
+        <p>
+            Happy Anniversary. Here's to more
+            beautiful chapters together. ♡
+        </p>
+
+        <div class="letter-sign">With all my love,</div>
+
+    </div>
+
+</section>
+
+<!-- SURPRISE -->
+<section class="section surprise-section">
+
+    <p class="label">One Last Surprise</p>
+
+    <h2 class="section-title">A Little Something For You</h2>
+
+    <p class="section-desc">
+        Ada satu pesan lagi yang ingin kusampaikan.
+        Bukalah hadiah kecil ini untuk menemukannya.
+    </p>
+
+    <div class="gift" id="gift">
+        <div class="gift-body"></div>
+        <div class="gift-lid"></div>
+    </div>
+
+    <button class="primary-btn" id="giftBtn">
+        OPEN YOUR GIFT ♡
+    </button>
+
+    <div class="secret" id="secret">
+        <h3 style="font-family:'Cormorant Garamond';font-size:32px;color:#936d82;margin-bottom:12px;">
+            You Are My Favorite Chapter ♡
+        </h3>
+
+        <p>
+            Jika suatu hari kita membuka kembali
+            halaman-halaman cerita ini, semoga kita
+            selalu tersenyum karena pernah memiliki
+            begitu banyak kenangan indah.
+        </p>
+
+        <p style="margin-top:12px;">
+            I choose you, in every little story. ✨
+        </p>
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>LUVVORA</h2>
+
+    <p>A LITTLE WORLD OF MAGIC</p>
+
+    <p style="margin-top:18px;">
+        Every love story deserves to be celebrated.
+    </p>
+
+    <a href="index.html">Back to LUVVORA</a>
+
+</footer>
+
+<button class="music-btn" id="musicBtn" aria-label="Play music">
+    ♫
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // =================================
+    // OPEN OUR STORY
+    // =================================
+    const startBtn = document.getElementById("startBtn");
+
+    startBtn.addEventListener("click", function() {
+        document.querySelector(".countdown-section").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        createConfetti(40);
+    });
+
+    // =================================
+    // COUNTDOWN FROM ANNIVERSARY DATE
+    // =================================
+    const anniversaryDate = new Date("2024-12-20T00:00:00");
+
+    function updateCountdown() {
+
+        const now = new Date();
+
+        let diff = now - anniversaryDate;
+
+        if (diff < 0) diff = 0;
+
+        const seconds = Math.floor(diff / 1000);
+
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+        const remainingSeconds = seconds % 60;
+
+        document.getElementById("days").textContent =
+            String(days).padStart(3, "0");
+
+        document.getElementById("hours").textContent =
+            String(hours).padStart(2, "0");
+
+        document.getElementById("minutes").textContent =
+            String(minutes).padStart(2, "0");
+
+        document.getElementById("seconds").textContent =
+            String(remainingSeconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =================================
+    // GIFT INTERACTION
+    // =================================
+    const gift = document.getElementById("gift");
+    const giftBtn = document.getElementById("giftBtn");
+    const secret = document.getElementById("secret");
+
+    giftBtn.addEventListener("click", function() {
+
+        gift.classList.add("open");
+        secret.classList.add("show");
+
+        giftBtn.textContent = "YOUR SURPRISE IS OPEN ♡";
+        giftBtn.disabled = true;
+
+        createConfetti(65);
+
+    });
+
+    // =================================
+    // CONFETTI
+    // =================================
+    function createConfetti(amount) {
+
+        const symbols = ["♡", "✧", "✦", "❀", "✿"];
+
+        for (let i = 0; i < amount; i++) {
+
+            const item = document.createElement("span");
+
+            item.className = "confetti";
+            item.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (12 + Math.random() * 18) + "px";
+
+            item.style.color = [
+                "#d995b3",
+                "#a68bbd",
+                "#c6a66b",
+                "#e7b9d0"
+            ][Math.floor(Math.random() * 4)];
+
+            item.style.animationDuration =
+                (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(item);
+
+            setTimeout(function() {
+                item.remove();
+            }, 7500);
+
+        }
+    }
+
+    // =================================
+    // ORIGINAL BACKGROUND MUSIC
+    // =================================
+    let audioContext = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const musicBtn = document.getElementById("musicBtn");
+
+    const melody = [
+        392.00, 440.00, 523.25, 440.00,
+        349.23, 392.00, 493.88, 523.25,
+        440.00, 523.25, 587.33, 523.25
+    ];
+
+    function playNote(frequency) {
+
+        if (!audioContext || audioContext.state !== "running") return;
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.055,
+            audioContext.currentTime + 0.05
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.55
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.6);
+    }
+
+    function startMusic() {
+
+        if (!audioContext) {
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+                alert("Browser tidak mendukung musik.");
+                return;
+            }
+
+            audioContext = new AudioContextClass();
+        }
+
+        audioContext.resume();
+
+        musicPlaying = true;
+        musicBtn.textContent = "♫";
+
+        playNote(melody[noteIndex]);
+
+        musicTimer = setInterval(function() {
+            noteIndex = (noteIndex + 1) % melody.length;
+            playNote(melody[noteIndex]);
+        }, 550);
+
+    }
+
+    function stopMusic() {
+
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        musicBtn.textContent = "♪";
+
+    }
+
+    musicBtn.addEventListener("click", function() {
+
+        if (musicPlaying) {
+            stopMusic();
+        } else {
+            startMusic();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

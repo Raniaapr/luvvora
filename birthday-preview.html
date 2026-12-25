@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Adventure | LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #456b48;
+  --deep: #294d35;
+  --light: #eff5df;
+  --cream: #fff8e9;
+  --red: #d95d58;
+  --yellow: #f6cb68;
+  --pink: #f4b9b2;
+  --brown: #79543b;
+  --text: #405441;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+button, a { font: inherit; }
+
+button { cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+section { padding: 85px 20px; }
+
+.container {
+  width: min(1050px, 100%);
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title span {
+  color: var(--red);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.section-title h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  color: var(--deep);
+  margin-top: 8px;
+}
+
+.section-title p {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+/* COVER */
+
+.cover {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 50px 20px;
+  background:
+    radial-gradient(circle at 20% 20%, #fff4c7 0 5%, transparent 20%),
+    linear-gradient(180deg, #b8d9a1, #e9edc4 65%, #f8e8bd);
+}
+
+.cover::before,
+.cover::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  width: 450px;
+  height: 360px;
+  border-radius: 50%;
+  background: #71956a;
+  opacity: .6;
+}
+
+.cover::before { left: -180px; }
+.cover::after { right: -180px; background: #8da978; }
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: var(--deep);
+  margin-bottom: 20px;
+}
+
+.cover-label {
+  display: inline-block;
+  background: #fff8e9cc;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.cover h1 {
+  color: var(--deep);
+  font-size: clamp(48px, 9vw, 90px);
+  line-height: 1;
+  margin: 22px 0 10px;
+  text-shadow: 3px 4px 0 #fff8e9;
+}
+
+.cover h1 span {
+  color: var(--red);
+}
+
+.cover-subtitle {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.forest-scene {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 28px;
+  min-height: 170px;
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: characterFloat 3s ease-in-out infinite;
+}
+
+.character .emoji {
+  font-size: clamp(75px, 13vw, 125px);
+  filter: drop-shadow(0 9px 5px #536b3b40);
+}
+
+.character small {
+  font-weight: 800;
+  background: #fff8e9;
+  padding: 5px 13px;
+  border-radius: 20px;
+  margin-top: 5px;
+}
+
+.character.bear { animation-delay: .7s; }
+
+@keyframes characterFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+.open-button {
+  border: 0;
+  background: var(--red);
+  color: white;
+  padding: 16px 30px;
+  border-radius: 40px;
+  font-weight: 800;
+  box-shadow: 0 7px 0 #a9423e;
+  transition: .3s;
+}
+
+.open-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 11px 0 #a9423e;
+}
+
+.cover-note {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+/* DECORATIONS */
+
+.floating {
+  position: absolute;
+  pointer-events: none;
+  animation: floatAround 5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+.leaf-one { top: 12%; left: 8%; font-size: 40px; }
+.leaf-two { top: 20%; right: 9%; font-size: 38px; animation-delay: 1s; }
+.star-one { bottom: 18%; left: 12%; font-size: 30px; }
+.star-two { bottom: 25%; right: 12%; font-size: 34px; animation-delay: 2s; }
+
+/* MAIN CONTENT */
+
+#invitation {
+  display: none;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+  text-align: center;
+  padding: 75px 20px 55px;
+  background: #fff8e9;
+}
+
+.welcome .mini {
+  font-size: 45px;
+}
+
+.welcome h2 {
+  font-size: clamp(34px, 6vw, 55px);
+  color: var(--red);
+  margin: 12px 0;
+}
+
+.welcome p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.9;
+}
+
+/* BIRTHDAY PROFILE */
+
+.profile {
+  background: #eaf1d9;
+  text-align: center;
+}
+
+.profile-card {
+  max-width: 570px;
+  margin: auto;
+  padding: 35px 25px;
+  border-radius: 30px;
+  background: #fffdf5;
+  box-shadow: 0 15px 35px #365c3815;
+  border: 2px dashed #b9ca9d;
+}
+
+.profile-avatar {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  font-size: 85px;
+  background: #f9dfb2;
+  border: 7px solid white;
+  box-shadow: 0 5px 20px #00000012;
+}
+
+.profile-card h2 {
+  color: var(--deep);
+  font-size: 38px;
+}
+
+.profile-card p {
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  background: #fff8e9;
+  text-align: center;
+}
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.time-box {
+  background: var(--green);
+  color: white;
+  min-width: 85px;
+  padding: 18px 12px;
+  border-radius: 17px;
+  box-shadow: 0 5px 0 var(--deep);
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 35px;
+}
+
+.time-box span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* PARTY DETAILS */
+
+.details {
+  background: #eaf1d9;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.detail-card {
+  text-align: center;
+  padding: 28px 18px;
+  background: #fffdf5;
+  border-radius: 22px;
+  border-bottom: 5px solid #b8c99c;
+}
+
+.detail-card .icon {
+  font-size: 40px;
+}
+
+.detail-card h3 {
+  color: var(--green);
+  margin: 12px 0 8px;
+  font-size: 22px;
+}
+
+.detail-card p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: #fff8e9;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-item {
+  min-height: 190px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: linear-gradient(145deg, #f5d8a4, #e5edca);
+  border: 6px solid white;
+  box-shadow: 0 8px 20px #00000010;
+  transition: .3s;
+}
+
+.gallery-item:nth-child(2) {
+  background: linear-gradient(145deg, #f5c9c1, #f8e7bd);
+}
+
+.gallery-item:nth-child(3) {
+  background: linear-gradient(145deg, #d0e2b7, #f7e5b2);
+}
+
+.gallery-item:hover {
+  transform: translateY(-7px) rotate(2deg);
+}
+
+/* RSVP */
+
+.rsvp {
+  background: #dce9cc;
+  text-align: center;
+}
+
+.rsvp-card {
+  max-width: 560px;
+  margin: auto;
+  padding: 35px 25px;
+  background: #fffdf5;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px #365c3815;
+}
+
+.rsvp-card p {
+  line-height: 1.8;
+  margin: 10px 0 22px;
+}
+
+.rsvp-card input,
+.rsvp-card select {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 13px;
+  border: 1px solid #d8dfca;
+  border-radius: 12px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+.rsvp-card input:focus,
+.rsvp-card select:focus {
+  border-color: var(--green);
+}
+
+.rsvp-button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--red);
+  color: white;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--deep);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+footer .footer-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 9px;
+  opacity: .8;
+}
+
+footer a {
+  color: #f6d68a;
+  text-decoration: none;
+}
+
+/* MUSIC BUTTON */
+
+.music-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  font-size: 21px;
+  z-index: 10;
+  box-shadow: 0 5px 15px #00000025;
+  display: none;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(700deg);
+    opacity: 0;
+  }
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  section { padding: 65px 17px; }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item {
+    min-height: 145px;
+    font-size: 52px;
+  }
+
+  .forest-scene { gap: 0; }
+
+  .character .emoji { font-size: 85px; }
+
+  .time-box {
+    min-width: 70px;
+    padding: 14px 8px;
+  }
+
+  .time-box strong { font-size: 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<header class="cover" id="cover">
+  <div class="floating leaf-one">🍃</div>
+  <div class="floating leaf-two">🌼</div>
+  <div class="floating star-one">✨</div>
+  <div class="floating star-two">🦋</div>
+
+  <div class="cover-content">
+    <div class="brand">L U V V O R A</div>
+    <div class="cover-label">YOU ARE INVITED TO A MAGICAL PARTY</div>
+
+    <h1>Birthday <span>Adventure!</span></h1>
+
+    <p class="cover-subtitle">
+      A little forest, a lot of fun,<br>
+      and a birthday full of magic!
+    </p>
+
+    <div class="forest-scene">
+      <div class="character">
+        <div class="emoji">👧🏻</div>
+        <small>Alya</small>
+      </div>
+      <div class="character bear">
+        <div class="emoji">🐻</div>
+        <small>Best Friend</small>
+      </div>
+    </div>
+
+    <button class="open-button" id="openInvitation">
+      ✨ Buka Undangan ✨
+    </button>
+
+    <p class="cover-note">A LITTLE WORLD OF MAGIC · LUVVORA</p>
+  </div>
+</header>
+
+<!-- INVITATION -->
+<main id="invitation">
+
+  <section class="welcome">
+    <div class="mini">🎈🌼🎂</div>
+    <p>Hore! Kamu diundang ke pesta ulang tahun!</p>
+    <h2>Let's Celebrate!</h2>
+    <p>
+      Dengan penuh kebahagiaan, kami mengundang teman-teman
+      untuk datang dan merayakan hari spesial Alya.
+      Akan ada banyak tawa, permainan, makanan lezat,
+      dan petualangan seru di hutan ajaib!
+    </p>
+  </section>
+
+  <!-- BIRTHDAY PERSON -->
+  <section class="profile">
+    <div class="container reveal">
+      <div class="section-title">
+        <span>THE BIRTHDAY STAR</span>
+        <h2>Meet Our Little Star</h2>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">👧🏻</div>
+        <h2>Alya Putri</h2>
+        <p>Merayakan ulang tahun ke-7! 🎂</p>
+        <p>
+          Si kecil yang penuh tawa, suka bermain,
+          dan selalu membawa kebahagiaan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="container reveal">
+      <div class="section-title">
+        <span>THE BIG DAY IS COMING</span>
+        <h2>Countdown to Fun!</h2>
+        <p>Hitung mundur menuju hari penuh keseruan!</p>
+      </div>
+
+      <div class="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>HARI</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>JAM</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>MENIT</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>DETIK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <section class="details">
+    <div class="container reveal">
+      <div class="section-title">
+        <span>MARK YOUR CALENDAR</span>
+        <h2>Party Details</h2>
+        <p>Jangan sampai melewatkan petualangan seru ini!</p>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-card">
+          <div class="icon">📅</div>
+          <h3>Hari & Tanggal</h3>
+          <p>Minggu, 20 Desember 2027</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="icon">⏰</div>
+          <h3>Waktu</h3>
+          <p>10.00 WIB – Selesai</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="icon">📍</div>
+          <h3>Lokasi</h3>
+          <p>Enchanted Garden<br>Batusangkar, Sumatera Barat</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="container reveal">
+      <div class="section-title">
+        <span>LITTLE MOMENTS</span>
+        <h2>A Magical Gallery</h2>
+        <p>Beberapa hal kecil yang membuat hari ini semakin istimewa.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">🎂</div>
+        <div class="gallery-item">🎈</div>
+        <div class="gallery-item">🧸</div>
+        <div class="gallery-item">🌼</div>
+        <div class="gallery-item">🦋</div>
+        <div class="gallery-item">🎁</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+    <div class="container reveal">
+      <div class="section-title">
+        <span>WE HOPE TO SEE YOU</span>
+        <h2>Will You Join Us?</h2>
+      </div>
+
+      <div class="rsvp-card">
+        <div style="font-size:45px;">💌</div>
+        <h3 style="font-size:25px;color:var(--deep);">Konfirmasi Kehadiran</h3>
+        <p>
+          Beri tahu kami apakah kamu bisa hadir
+          untuk merayakan hari spesial ini.
+        </p>
+
+        <form id="rsvpForm">
+          <input type="text" id="guestName"
+            placeholder="Nama lengkap kamu" required>
+
+          <select id="attendance" required>
+            <option value="">Pilih konfirmasi kehadiran</option>
+            <option value="Hadir">Yeay! Saya akan hadir 🎉</option>
+            <option value="Tidak hadir">Maaf, saya belum bisa hadir</option>
+          </select>
+
+          <select id="guestCount">
+            <option value="1 orang">1 orang</option>
+            <option value="2 orang">2 orang</option>
+            <option value="3 orang">3 orang</option>
+            <option value="4 orang">4 orang</option>
+          </select>
+
+          <button type="submit" class="rsvp-button">
+            Kirim Konfirmasi ✨
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">LUVVORA</div>
+    <p>Thank you for being part of our little adventure.</p>
+    <p>Made with ♡ and a little bit of magic.</p>
+    <p style="margin-top:18px;">
+      <a href="index.html">Visit LUVVORA</a>
+    </p>
+  </footer>
+
+</main>
+
+<button class="music-button" id="musicButton" title="Putar musik">♫</button>
+
+<script>
+/* =================================
+   EDITABLE EVENT SETTINGS
+================================= */
+
+const eventDate = new Date("December 20, 2027 10:00:00").getTime();
+
+// Ganti nomor ini dengan nomor WhatsApp penerima RSVP.
+// Gunakan format internasional tanpa tanda +.
+const whatsappNumber = "6281234567890";
+
+/* =================================
+   OPEN INVITATION
+================================= */
+
+const openButton = document.getElementById("openInvitation");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
+const musicButton = document.getElementById("musicButton");
+
+openButton.addEventListener("click", function () {
+  cover.style.transition = "opacity .8s ease, transform .8s ease";
+  cover.style.opacity = "0";
+  cover.style.transform = "scale(1.04)";
+
+  setTimeout(() => {
+    cover.style.display = "none";
+    invitation.style.display = "block";
+    musicButton.style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    createConfetti(65);
+    observeReveal();
+  }, 800);
+});
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* =================================
+   CONFETTI
+================================= */
+
+function createConfetti(amount) {
+  const symbols = ["✨", "🌼", "🍃", "💛", "🎉", "🌸"];
+
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.fontSize = (12 + Math.random() * 18) + "px";
+    piece.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 6000);
+  }
+}
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+function observeReveal() {
+  const elements = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  elements.forEach(element => observer.observe(element));
+}
+
+/* =================================
+   RSVP WHATSAPP
+================================= */
+
+document.getElementById("rsvpForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const attendance = document.getElementById("attendance").value;
+  const count = document.getElementById("guestCount").value;
+
+  if (!name || !attendance) {
+    alert("Mohon lengkapi data konfirmasi terlebih dahulu.");
+    return;
+  }
+
+  const message =
+    `Halo! Saya ingin mengonfirmasi undangan ulang tahun Alya.%0A%0A` +
+    `Nama: ${encodeURIComponent(name)}%0A` +
+    `Konfirmasi: ${encodeURIComponent(attendance)}%0A` +
+    `Jumlah tamu: ${encodeURIComponent(count)}%0A%0A` +
+    `Terima kasih!`;
+
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${message}`,
+    "_blank"
+  );
+});
+
+/* =================================
+   BACKGROUND MUSIC
+   Simple generated melody, no MP3 required
+================================= */
+
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  523.25, 659.25, 783.99, 1046.50,
+  880.00, 783.99, 659.25, 587.33
+];
+
+function playNote(frequency) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.07, audioContext.currentTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.55);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.6);
+}
+
+function startMusic() {
+  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  musicPlaying = true;
+  musicButton.textContent = "♫";
+  musicButton.style.background = "#456b48";
+
+  playNote(melody[noteIndex]);
+  noteIndex = (noteIndex + 1) % melody.length;
+
+  musicTimer = setInterval(() => {
+    playNote(melody[noteIndex]);
+    noteIndex = (noteIndex + 1) % melody.length;
+  }, 600);
+}
+
+function stopMusic() {
+  clearInterval(musicTimer);
+  musicPlaying = false;
+  musicButton.textContent = "♪";
+  musicButton.style.background = "#d95d58";
+}
+
+musicButton.addEventListener("click", () => {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
+</script>
+
+</body>
+</html>

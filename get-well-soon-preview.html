@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sending You Sunshine — LUVVORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream:#fffaf0;
+    --yellow:#f8e9b9;
+    --peach:#f7d9c9;
+    --sage:#dce8d5;
+    --green:#82977b;
+    --brown:#66574d;
+    --gold:#c7a66c;
+    --white:#fff;
+}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html {scroll-behavior:smooth}
+body {
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+
+.cover {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px 20px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 20% 20%,#fff 0 5%,transparent 35%),
+        radial-gradient(circle at 85% 80%,#f5e3c4 0 3%,transparent 30%),
+        linear-gradient(145deg,#fff4d7,#f8e9d9 55%,#e9efdc);
+}
+.cover-card {
+    position:relative;
+    z-index:2;
+    max-width:620px;
+    width:100%;
+    padding:55px 30px;
+    background:#ffffffb8;
+    border:1px solid white;
+    border-radius:45% 45% 35px 35px / 25% 25% 35px 35px;
+    box-shadow:0 20px 60px #8b79551c;
+    backdrop-filter:blur(8px);
+}
+.sun {
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin:0 auto 25px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(145deg,#ffe7a0,#f4c96e);
+    box-shadow:0 0 0 13px #f8e9b966,0 0 55px #f2d78b;
+    font-size:48px;
+}
+.eyebrow {
+    font-size:10px;
+    letter-spacing:4px;
+    color:#a58c63;
+    text-transform:uppercase;
+}
+.cover h1 {
+    font:600 clamp(50px,9vw,82px)/1 'Cormorant Garamond',serif;
+    color:#6e8069;
+    margin:22px 0;
+}
+.cover h1 span {
+    display:block;
+    font:43px 'Allura',cursive;
+    color:#c58f72;
+    margin-top:12px;
+}
+.cover p {
+    font-size:12px;
+    line-height:2;
+    max-width:400px;
+    margin:0 auto 28px;
+}
+.primary-btn,.secondary-btn {
+    border:0;
+    border-radius:40px;
+    padding:14px 27px;
+    background:#82977b;
+    color:white;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+.primary-btn:hover,.secondary-btn:hover {
+    transform:translateY(-3px);
+    background:#687f62;
+}
+.decoration {
+    position:absolute;
+    pointer-events:none;
+    animation:float 5s ease-in-out infinite;
+}
+.decoration.one {left:10%;top:15%;font-size:35px}
+.decoration.two {right:12%;top:20%;font-size:30px;animation-delay:1s}
+.decoration.three {left:15%;bottom:15%;font-size:35px;animation-delay:2s}
+.decoration.four {right:13%;bottom:17%;font-size:38px;animation-delay:1.5s}
+@keyframes float {
+    50% {transform:translateY(-15px) rotate(8deg)}
+}
+#mainContent {display:none}
+nav {
+    position:sticky;
+    top:0;
+    z-index:10;
+    padding:15px 10px;
+    background:#fffaf0ed;
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #eee5d8;
+    text-align:center;
+}
+nav a {
+    text-decoration:none;
+    color:#71846c;
+    font-size:10px;
+    margin:0 12px;
+}
+section {padding:85px 20px}
+.inner {
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+.kicker {
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#b39667;
+}
+.heading {
+    font:600 clamp(38px,7vw,58px) 'Cormorant Garamond',serif;
+    color:#71846c;
+    margin:15px 0 20px;
+}
+.description {
+    max-width:560px;
+    margin:auto;
+    font-size:12px;
+    line-height:2;
+}
+.welcome {
+    background:linear-gradient(140deg,#fff6db,#f9e7d9);
+}
+.welcome-illustration {
+    font-size:65px;
+    margin-bottom:20px;
+}
+.welcome-quote {
+    max-width:600px;
+    margin:35px auto 0;
+    padding:30px;
+    background:#ffffffa8;
+    border-radius:25px;
+    color:#71846c;
+    font:30px 'Cormorant Garamond',serif;
+    line-height:1.5;
+}
+.care {
+    background:#fffaf0;
+}
+.care-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    max-width:750px;
+    margin:35px auto 0;
+}
+.care-card {
+    padding:28px 17px;
+    border-radius:22px;
+    background:#fff;
+    border:1px solid #f0e8d8;
+    box-shadow:0 10px 25px #7d71500c;
+}
+.care-card:nth-child(2) {background:#f0f4e9}
+.care-card:nth-child(3) {background:#fff0e7}
+.care-card .icon {font-size:35px}
+.care-card h3 {
+    font:600 23px 'Cormorant Garamond',serif;
+    color:#71846c;
+    margin:13px 0 8px;
+}
+.care-card p {font-size:10px;line-height:1.9}
+.letter-section {
+    background:linear-gradient(140deg,#e9efdf,#fff0dc);
+}
+.envelope-wrap {
+    margin:35px auto 15px;
+    max-width:430px;
+    perspective:1000px;
+}
+.envelope {
+    position:relative;
+    height:245px;
+    background:#e8bd9e;
+    border-radius:8px;
+    box-shadow:0 18px 35px #7e6a501f;
+    overflow:hidden;
+}
+.envelope:before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,transparent 49%,#dcae91 50%);
+    clip-path:polygon(0 0,50% 60%,100% 0);
+    z-index:3;
+}
+.envelope:after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(35deg,#e7b997 49%,transparent 50%);
+    clip-path:polygon(0 100%,50% 53%,100% 100%);
+    z-index:4;
+}
+.seal {
+    position:absolute;
+    z-index:5;
+    top:48%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#fff4dc;
+    display:grid;
+    place-items:center;
+    color:#bd8f62;
+    font-size:25px;
+    box-shadow:0 4px 12px #0002;
+}
+.letter-paper {
+    position:absolute;
+    z-index:2;
+    background:#fffdf5;
+    left:8%;
+    right:8%;
+    top:15px;
+    height:210px;
+    padding:25px 15px;
+    border-radius:5px;
+    transition:transform 1s;
+    font:25px 'Allura',cursive;
+    color:#82977b;
+}
+.envelope.open .letter-paper {
+    transform:translateY(-150px);
+}
+.envelope.open:before {opacity:0}
+.envelope.open .seal {opacity:0}
+.letter-instruction {
+    font-size:11px;
+    margin:20px 0;
+    color:#7b8d73;
+}
+.letter-content {
+    display:none;
+    max-width:580px;
+    margin:25px auto;
+    padding:35px 28px;
+    background:#fffdf8;
+    border-radius:12px;
+    box-shadow:0 15px 40px #6c7a5515;
+    text-align:left;
+}
+.letter-content h3 {
+    font:38px 'Allura',cursive;
+    color:#bd8f72;
+    margin-bottom:15px;
+}
+.letter-content p {
+    font-size:12px;
+    line-height:2.2;
+}
+.letter-sign {
+    text-align:right;
+    font:30px 'Allura',cursive;
+    color:#82977b;
+    margin-top:20px;
+}
+.gift-section {
+    background:#fffaf0;
+}
+.gift {
+    display:inline-block;
+    font-size:85px;
+    margin:30px;
+    transition:.4s;
+    border:0;
+    background:none;
+}
+.gift:hover {transform:scale(1.12) rotate(10deg)}
+.gift-message {
+    display:none;
+    max-width:500px;
+    margin:15px auto;
+    padding:28px;
+    border-radius:20px;
+    background:#f0f4e9;
+    color:#71846c;
+    font:28px 'Cormorant Garamond',serif;
+    line-height:1.6;
+}
+.closing {
+    background:linear-gradient(140deg,#f6e4d5,#f4edce);
+}
+.closing-flower {font-size:55px;margin-bottom:15px}
+.closing h2 {
+    font:600 clamp(40px,8vw,65px) 'Cormorant Garamond',serif;
+    color:#71846c;
+    margin:15px 0;
+}
+.closing p {
+    font-size:12px;
+    line-height:2;
+    max-width:480px;
+    margin:auto;
+}
+footer {
+    padding:35px 20px;
+    text-align:center;
+    background:#71846c;
+    color:white;
+}
+footer h2 {font:35px 'Allura',cursive}
+footer p {font-size:10px;margin-top:8px;opacity:.85}
+.music-btn {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:20;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:50%;
+    background:#82977b;
+    color:white;
+    font-size:19px;
+    box-shadow:0 5px 20px #0002;
+}
+.sunbeam {
+    position:fixed;
+    top:-20px;
+    z-index:99;
+    pointer-events:none;
+    animation:rain 5s linear forwards;
+}
+@keyframes rain {
+    to {transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+@media(max-width:650px) {
+    nav a {margin:0 5px;font-size:9px}
+    section {padding:65px 18px}
+    .care-grid {grid-template-columns:1fr}
+    .cover-card {padding:45px 20px}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+    <span class="decoration one">🌼</span>
+    <span class="decoration two">☁️</span>
+    <span class="decoration three">🦋</span>
+    <span class="decoration four">🌿</span>
+
+    <div class="cover-card">
+        <div class="sun">☀️</div>
+        <div class="eyebrow">A little sunshine for you</div>
+        <h1>Sending You Sunshine<span>Get well soon, dear!</span></h1>
+        <p>
+            Untuk seseorang yang sedang melewati hari-hari yang tidak mudah.
+            Semoga halaman kecil ini bisa membawa senyum dan kehangatan.
+        </p>
+        <button class="primary-btn" onclick="openPage()">OPEN YOUR LITTLE GIFT ✧</button>
+    </div>
+</div>
+
+<div id="mainContent">
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#care">LITTLE CARE</a>
+        <a href="#letter">MY LETTER</a>
+        <a href="#gift">SURPRISE</a>
+    </nav>
+
+    <section class="welcome" id="home">
+        <div class="inner">
+            <div class="welcome-illustration">🌞🌷</div>
+            <div class="kicker">A warm hug from afar</div>
+            <h2 class="heading">A Brighter Day Is Coming</h2>
+            <p class="description">
+                Hai, kamu! Jangan lupa bahwa kamu tidak sendirian.
+                Ambil waktu untuk beristirahat, bernapas, dan memberikan
+                kesempatan kepada dirimu untuk merasa lebih baik.
+            </p>
+            <div class="welcome-quote">
+                "Even the sun needs a cloudy day to remind us how beautiful its light is."
+            </div>
+        </div>
+    </section>
+
+    <section class="care" id="care">
+        <div class="inner">
+            <div class="kicker">A few little reminders</div>
+            <h2 class="heading">Take It Easy, Dear</h2>
+            <p class="description">
+                Tidak perlu terburu-buru. Jalani hari ini dengan lembut dan
+                berikan dirimu waktu yang kamu butuhkan.
+            </p>
+
+            <div class="care-grid">
+                <div class="care-card">
+                    <div class="icon">🍵</div>
+                    <h3>Take a Rest</h3>
+                    <p>Beristirahatlah dan jangan terlalu memaksakan diri.</p>
+                </div>
+                <div class="care-card">
+                    <div class="icon">🌼</div>
+                    <h3>Stay Positive</h3>
+                    <p>Simpan harapan kecil untuk hari yang lebih cerah.</p>
+                </div>
+                <div class="care-card">
+                    <div class="icon">💛</div>
+                    <h3>You Are Loved</h3>
+                    <p>Ingat, ada banyak orang yang peduli dan menyayangimu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+        <div class="inner">
+            <div class="kicker">A little letter just for you</div>
+            <h2 class="heading">Open When You Need a Smile</h2>
+            <p class="description">Ada sepucuk surat kecil yang ingin disampaikan untukmu.</p>
+
+            <div class="envelope-wrap">
+                <div class="envelope" id="envelope">
+                    <div class="letter-paper">A little sunshine for you ♡</div>
+                    <div class="seal">♡</div>
+                </div>
+            </div>
+
+            <p class="letter-instruction" id="letterInstruction">Ketuk amplop untuk membuka suratmu.</p>
+            <button class="secondary-btn" onclick="openLetter()">BUKA SURAT ✧</button>
+
+            <div class="letter-content" id="letterContent">
+                <h3>Dear, Someone Special...</h3>
+                <p>
+                    Aku hanya ingin mengirimkan sedikit kehangatan untukmu.
+                    Aku berharap hari-harimu segera terasa lebih ringan dan
+                    senyummu kembali hadir seperti biasanya.
+                    <br><br>
+                    Tidak apa-apa jika hari ini kamu perlu beristirahat.
+                    Tidak apa-apa jika semuanya terasa sedikit lebih lambat.
+                    Kamu tidak harus selalu kuat setiap saat.
+                    <br><br>
+                    Semoga setiap hari membawa sedikit lebih banyak kenyamanan,
+                    harapan, dan kebahagiaan untukmu.
+                    <br><br>
+                    Sending you the warmest hugs and all the sunshine in the world!
+                </p>
+                <div class="letter-sign">With love, always ♡</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gift-section" id="gift">
+        <div class="inner">
+            <div class="kicker">A little surprise for you</div>
+            <h2 class="heading">Your Sunshine Box</h2>
+            <p class="description">Ada sesuatu yang manis di dalam kotak ini. Yuk, buka!</p>
+
+            <button class="gift" id="giftButton" onclick="openGift()" aria-label="Buka hadiah">🎁</button>
+
+            <div class="gift-message" id="giftMessage">
+                🌻 Sending you sunshine, warm hugs, happy thoughts,
+                and a thousand little reasons to smile.
+                <br><br>
+                Get well soon! You are precious. 💛
+            </div>
+        </div>
+    </section>
+
+    <section class="closing">
+        <div class="inner">
+            <div class="closing-flower">🌻</div>
+            <div class="kicker">Until brighter days</div>
+            <h2>Keep Blooming, Dear</h2>
+            <p>
+                Semoga besok membawa lebih banyak senyum,
+                hari-hari yang lebih nyaman, dan kebahagiaan
+                kecil yang membuatmu kembali bersemangat.
+            </p>
+            <br>
+            <p style="font-family:'Allura';font-size:30px;color:#82977b">
+                Sending you lots of love ♡
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Made with love by LUVVORA</h2>
+        <p>A Little World of Magic ✧</p>
+        <p>Little Moments, Big Magic.</p>
+    </footer>
+</div>
+
+<button class="music-btn" id="musicButton" onclick="toggleMusic()" style="display:none" aria-label="Putar atau jeda musik">♫</button>
+
+<script>
+let envelopeOpened = false;
+let giftOpened = false;
+
+function openPage() {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    document.getElementById('musicButton').style.display = 'block';
+    document.getElementById('mainContent').scrollIntoView();
+    sunshine();
+}
+
+function openLetter() {
+    const envelope = document.getElementById('envelope');
+    const content = document.getElementById('letterContent');
+    const instruction = document.getElementById('letterInstruction');
+
+    if (!envelopeOpened) {
+        envelope.classList.add('open');
+        envelopeOpened = true;
+        instruction.textContent = 'Surat kecil ini dibuat khusus untukmu ♡';
+
+        setTimeout(() => {
+            content.style.display = 'block';
+            content.scrollIntoView({behavior:'smooth',block:'center'});
+        }, 700);
+    } else {
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+    }
+}
+
+function openGift() {
+    if (giftOpened) return;
+
+    giftOpened = true;
+    document.getElementById('giftButton').textContent = '💝';
+    document.getElementById('giftMessage').style.display = 'block';
+    sunshine();
+}
+
+function sunshine() {
+    const symbols = ['🌼','✦','☀️','♡','🌸','✨'];
+
+    for (let i = 0; i < 45; i++) {
+        const item = document.createElement('span');
+        item.className = 'sunbeam';
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.fontSize = (13 + Math.random() * 16) + 'px';
+        item.style.animationDuration = (3 + Math.random() * 4) + 's';
+
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 7500);
+    }
+}
+
+// Original gentle melody generated by the browser
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+    392,440,523,440,
+    392,349,392,440,
+    523,587,523,440,
+    392,440,392,349
+];
+
+function playNote(freq) {
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035,audioContext.currentTime + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime + 0.55);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.6);
+}
+
+function toggleMusic() {
+    const button = document.getElementById('musicButton');
+
+    if (musicPlaying) {
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        button.textContent = '♪';
+        return;
+    }
+
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume();
+
+    musicPlaying = true;
+    button.textContent = '♫';
+
+    musicTimer = setInterval(() => {
+        playNote(melody[noteIndex]);
+        noteIndex = (noteIndex + 1) % melody.length;
+    }, 600);
+}
+</script>
+
+</body>
+</html>
